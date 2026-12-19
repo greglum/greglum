@@ -1,9 +1,18 @@
 #!/usr/bin/env python3
-"""Generate the Kuroform-styled GitHub profile README and dual-theme SVGs for greglum.
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#   "fonttools==4.60.1",
+#   "brotli==1.1.0",
+#   "uharfbuzz==0.57.0",
+# ]
+# ///
+"""Generate the Kuroform v0.4.0 GitHub profile README and dual-theme BI storytelling SVGs.
 
 Reads only allowlisted public merged upstream pull requests (from live GitHub GraphQL
-via `gh api graphql` or an exported public story JSON file). Private operational
-metadata, numeric scores, and internal grading labels are never written to outputs.
+via `gh api graphql` or an exported public story JSON file). Uses Kuroform Sans
+(Instrument Sans) and Kuroform Text (Source Serif 4) WOFF2 fonts shaped with HarfBuzz
+into static vector SVG paths compatible with GitHub's Camo CSP.
 """
 
 from __future__ import annotations
@@ -17,9 +26,12 @@ import subprocess
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 
+from render_story_svgs import fmt_k, render_overview_svg, render_story_svg
+from svg_type import SvgTypeEngine
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "profile_config.json"
-FONT_OUTLINES_PATH = ROOT / "assets" / "font" / "shelfwake-outlines.json"
+FONT_ROOT = ROOT / "assets" / "font"
 ASSETS_DIR = ROOT / "assets"
 README_PATH = ROOT / "README.md"
 
@@ -36,84 +48,34 @@ MERGED_GQL = """query($q: String!, $cursor: String) {
   }
 }"""
 
-IMPACT_TIER_MAP = {"core": "Core", "high-value": "High value"}
+CONV_RE = re.compile(r"^\s*([a-zA-Z]+)(?:\(([^)]+)\))?!?:\s*")
+BRACKET_RE = re.compile(r"^\s*\[([^\]]+)\]\s*")
+SECURITY_KW_RE = re.compile(
+    r"\b(security|encrypt\w*|credentials?|key rotation|sanitiz\w*|auth|authoriz\w*|oauth\w*|secretreference|csrf|xss|injection|synthetic propert\w*)\b"
+    r"|\b(?:secret|token|credential|key|data|info|error)\s+leak\w*"
+    r"|mask internal errors?",
+    re.IGNORECASE,
+)
 
-FONT_SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif'
-FONT_MONO = 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace'
-
-# Kuroform Slate (dark, active T3 Code theme) and Kuroform Oceanic Warm Paper (light).
-# Impact series verified CVD-safe via refine-dataviz palette_check.py (0 failing pairs).
-THEMES = {
-    "dark": {
-        "sheet": "#131b20", "sheet_border": "#2a3a43",
-        "surface": "#1c272e", "surface_border": "#3c4f5a",
-        "divider": "#24323b", "track": "#0e1519",
-        "fg": "#e5eef2", "muted": "#a8bac4", "accent": "#6cd6cc",
-        "core": "#f5c451", "core_bg": "#3a3d33",
-        "high": "#98cdf5", "high_bg": "#2d3e4a", "other": "#6a7f8c",
-    },
-    "light": {
-        "sheet": "#f7f5ed", "sheet_border": "#d7deda",
-        "surface": "#fbfdfc", "surface_border": "#c8d5db",
-        "divider": "#dce5e9", "track": "#e6ece9",
-        "fg": "#17252b", "muted": "#445a64", "accent": "#176359",
-        "core": "#904311", "core_bg": "#f3dfd0",
-        "high": "#175183", "high_bg": "#dfe8ef", "other": "#627b73",
-    },
+SCOPE_TO_LANG = {
+    "python": "Python", "py": "Python", "pydantic": "Python", "dspy": "Python", "langchain": "Python",
+    "rust": "Rust", "core": "Rust", "fts": "Rust", "table-runtime": "Rust", "vector": "Rust", "file": "Rust",
+    "io": "Rust", "index": "Rust", "dataset": "Rust", "mem_wal": "Rust", "mem-wal": "Rust", "scan": "Rust",
+    "node": "TypeScript", "nodejs": "TypeScript", "js": "TypeScript", "ts": "TypeScript", "typescript": "TypeScript",
+    "web": "TypeScript", "ui": "TypeScript", "client-runtime": "TypeScript", "desktop": "TypeScript",
+    "mobile": "TypeScript", "contracts": "TypeScript", "server": "TypeScript",
+    "java": "Java", "spark": "Java", "hadoop": "Java", "cli": "Java", "client": "Java", "connectors": "Java",
+    "swift": "Swift", "ios": "Swift", "macos": "Swift",
+    "r": "R / C", "wb": "R / C", "read": "R / C", "write": "R / C",
 }
 
-SHELFWAKE_SPACE = 275
-SHELFWAKE_KERN = {
-    ("O", "p"): -14, ("r", "a"): -9, ("r", "e"): -12, ("r", "o"): -10,
-    ("r", "c"): -8, ("w", "o"): -14, ("r", "k"): -6, ("T", "o"): -60,
-    ("T", "a"): -61, ("T", "e"): -56, ("V", "o"): -42, ("W", "o"): -33,
-    ("Y", "o"): -56, ("F", "o"): -28, ("P", "o"): -23, ("k", "o"): -10,
-}
-
-
-def load_shelfwake(path: pathlib.Path = FONT_OUTLINES_PATH) -> dict[str, list]:
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def measure_shelfwake(outlines: dict[str, list], text: str, size: float) -> float:
-    scale = size / 1000.0
-    units = 0.0
-    prev: str | None = None
-    for ch in text:
-        if prev is not None:
-            units += SHELFWAKE_KERN.get((prev, ch), 0)
-        if ch == " ":
-            units += SHELFWAKE_SPACE
-        elif ch in outlines:
-            units += float(outlines[ch][0])
-        else:
-            raise ValueError(f"Unsupported Shelfwake Title glyph: {ch!r}")
-        prev = ch
-    return units * scale
-
-
-def render_shelfwake_text(
-    outlines: dict[str, list], text: str, x: float, y: float, size: float, fill: str
-) -> str:
-    scale = size / 1000.0
-    cursor = x
-    prev: str | None = None
-    paths: list[str] = []
-    for ch in text:
-        if prev is not None:
-            cursor += SHELFWAKE_KERN.get((prev, ch), 0) * scale
-        if ch == " ":
-            cursor += SHELFWAKE_SPACE * scale
-        else:
-            adv, path_d = outlines[ch]
-            if path_d:
-                paths.append(
-                    f'    <path d="{path_d}" transform="translate({cursor:.2f},{y:.2f}) '
-                    f'scale({scale:.5f},{-scale:.5f})" fill="{fill}" fill-rule="evenodd"/>'
-                )
-            cursor += float(adv) * scale
-        prev = ch
-    return '  <g aria-hidden="true">\n' + "\n".join(paths) + "\n  </g>"
+FOCUS_ORDER = [
+    "Bug fixes & reliability",
+    "Features & SDK APIs",
+    "Performance & IO",
+    "Security & integrity",
+    "Docs & build tooling",
+]
 
 
 def gh_json(args: list[str]) -> dict:
@@ -129,12 +91,15 @@ def _node_to_pr(node: dict) -> dict | None:
     if not repo:
         return None
     lang = (repo_obj.get("primaryLanguage") or {}).get("name") or ""
-    title = str(node.get("title") or "").strip()
     return {
-        "repo": repo, "number": int(node["number"]), "title": title,
-        "url": str(node.get("url") or ""), "createdAt": str(node.get("createdAt") or ""),
+        "repo": repo,
+        "number": int(node["number"]),
+        "title": str(node.get("title") or "").strip(),
+        "url": str(node.get("url") or ""),
+        "createdAt": str(node.get("createdAt") or ""),
         "mergedAt": str(node["mergedAt"]),
-        "additions": int(node.get("additions") or 0), "deletions": int(node.get("deletions") or 0),
+        "additions": int(node.get("additions") or 0),
+        "deletions": int(node.get("deletions") or 0),
         "changedFiles": int(node.get("changedFiles") or 0),
         "stars": int(repo_obj.get("stargazerCount") or 0),
         "language": lang,
@@ -206,34 +171,76 @@ def load_story_prs(story_path: pathlib.Path, user: str) -> list[dict]:
         if not repo or repo.lower().startswith(own_prefix):
             continue
         meta = repo_meta.get(repo, {})
-        lang = str(meta.get("language") or "")
-        title = str(p.get("t") or "").strip()
         prs.append({
-            "repo": repo, "number": int(p["n"]), "title": title,
+            "repo": repo,
+            "number": int(p["n"]),
+            "title": str(p.get("t") or "").strip(),
             "url": str(p.get("url") or f"https://github.com/{repo}/pull/{int(p['n'])}"),
-            "createdAt": str(p.get("o") or ""), "mergedAt": str(p["m"]),
-            "additions": int(p.get("a") or 0), "deletions": int(p.get("d") or 0),
-            "changedFiles": int(p.get("f") or 0), "stars": int(meta.get("stars") or 0),
-            "language": lang,
+            "createdAt": str(p.get("o") or ""),
+            "mergedAt": str(p["m"]),
+            "additions": int(p.get("a") or 0),
+            "deletions": int(p.get("d") or 0),
+            "changedFiles": int(p.get("f") or 0),
+            "stars": int(meta.get("stars") or 0),
+            "language": str(meta.get("language") or ""),
         })
     return prs
 
 
-def sync_public_tiers(scores_path: pathlib.Path, prs_by_key: dict[tuple[str, int], dict], allowed: set[str]) -> dict[str, str]:
-    raw = json.loads(scores_path.read_text(encoding="utf-8"))
-    out: dict[str, str] = {}
-    for row in raw.get("rows") or []:
-        repo = str(row.get("repo") or "")
-        if repo.lower() not in allowed:
-            continue
-        num = int(row["number"])
-        pr = prs_by_key.get((repo.lower(), num))
-        if pr is None:
-            continue
-        public_word = IMPACT_TIER_MAP.get(str(row.get("tier") or ""))
-        if public_word:
-            out[f"{pr['repo']}#{pr['number']}"] = public_word
-    return dict(sorted(out.items(), key=lambda kv: (kv[0].lower(), kv[1])))
+def classify_language(pr: dict) -> str:
+    title = pr["title"]
+    repo_l = pr["repo"].lower()
+    conv = CONV_RE.match(title)
+    if conv and conv.group(2):
+        for tok in re.split(r"[,/\s]+", conv.group(2).strip().lower()):
+            if tok in SCOPE_TO_LANG:
+                if tok == "server" and "unitycatalog" in repo_l:
+                    return "Java"
+                return SCOPE_TO_LANG[tok]
+    br = BRACKET_RE.match(title)
+    if br:
+        tok = br.group(1).strip().lower()
+        if tok in ("docs", "build", "ci"):
+            return "Other"
+        if tok in SCOPE_TO_LANG:
+            if tok == "server" and "unitycatalog" in repo_l:
+                return "Java"
+            return SCOPE_TO_LANG[tok]
+    primary = (pr.get("language") or "").strip()
+    if primary in ("R", "C"):
+        return "R / C"
+    if primary in ("Python", "Rust", "TypeScript", "Java", "Swift"):
+        return primary
+    if primary == "JavaScript":
+        return "TypeScript"
+    return "Other"
+
+
+def classify_focus(pr: dict) -> str:
+    title = pr["title"]
+    if SECURITY_KW_RE.search(title):
+        return "Security & integrity"
+    conv = CONV_RE.match(title)
+    if conv:
+        kind = conv.group(1).lower()
+        if kind == "perf":
+            return "Performance & IO"
+        if kind == "feat":
+            return "Features & SDK APIs"
+        if kind in ("docs", "build", "ci", "chore", "test", "style", "refactor"):
+            return "Docs & build tooling"
+        if kind == "fix":
+            return "Bug fixes & reliability"
+    br = BRACKET_RE.match(title)
+    if br:
+        tag = br.group(1).strip().lower()
+        if tag in ("docs", "build", "ci", "test"):
+            return "Docs & build tooling"
+        if re.search(r"\b(add|support|expose|inline)\b", title, re.IGNORECASE):
+            return "Features & SDK APIs"
+        if re.search(r"\b(perf|batch|cache|concurrent|fast)\b", title, re.IGNORECASE):
+            return "Performance & IO"
+    return "Bug fixes & reliability"
 
 
 def validate_impact_tiers(
@@ -242,7 +249,7 @@ def validate_impact_tiers(
     validated: dict[tuple[str, int], str] = {}
     for raw_key, tier in (cfg.get("impact_tiers") or {}).items():
         if tier not in {"Core", "High value"}:
-            raise ValueError(f"Invalid public impact tier {tier!r} for {raw_key}")
+            raise ValueError(f"Invalid tier {tier!r} for {raw_key}")
         repo, num_str = raw_key.rsplit("#", 1)
         key = (repo.lower(), int(num_str))
         if key[0] not in allowed or key not in prs_by_key:
@@ -251,12 +258,178 @@ def validate_impact_tiers(
     return validated
 
 
-def fmt_compact(num: int) -> str:
-    return f"{num / 1000:.1f}k" if num >= 1_000 else str(num)
+def _validate_highlights(
+    cfg: dict,
+    allowed: set[str],
+    prs_by_key: dict[tuple[str, int], dict],
+    impact_map: dict[tuple[str, int], str],
+) -> list[dict]:
+    out: list[dict] = []
+    for item in cfg["highlighted_prs"]:
+        repo = str(item["repo"])
+        num = int(item["number"])
+        key = (repo.lower(), num)
+        if key[0] not in allowed:
+            raise ValueError(f"highlighted_prs repo not in allowed_repos: {repo}#{num}")
+        pr = prs_by_key.get(key)
+        if pr is None:
+            raise ValueError(f"highlighted_prs not found in verified merged PRs: {repo}#{num}")
+        tier = str(item.get("tier") or "")
+        if tier not in {"Core", "High value"}:
+            raise ValueError(f"highlighted_prs tier invalid for {repo}#{num}: {tier!r}")
+        if impact_map.get(key) != tier:
+            raise ValueError(f"highlighted_prs tier {tier!r} disagrees with impact_tiers for {repo}#{num}")
+        out.append({**item, "pr": pr, "tier": tier})
+    return out
 
 
-def fmt_whole_k(num: int) -> str:
-    return f"{round(num / 1000)}k" if num >= 1_000 else str(num)
+def _validate_pillars(
+    cfg: dict,
+    allowed: set[str],
+    impact_map: dict[tuple[str, int], str],
+    highlighted_keys: set[tuple[str, int]],
+) -> None:
+    for pillar in cfg.get("flagship_pillars") or []:
+        for raw_ref in pillar.get("prs") or []:
+            repo, num_str = raw_ref.rsplit("#", 1)
+            key = (repo.lower(), int(num_str))
+            if key[0] not in allowed:
+                raise ValueError(f"flagship_pillars repo not in allowed_repos: {raw_ref}")
+            if key not in impact_map:
+                raise ValueError(f"flagship_pillars PR missing from impact_tiers: {raw_ref}")
+            if key not in highlighted_keys:
+                raise ValueError(f"flagship_pillars PR missing from highlighted_prs: {raw_ref}")
+
+
+def _validate_repo_highlights(
+    cfg: dict,
+    allowed: set[str],
+    prs_by_key: dict[tuple[str, int], dict],
+) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for repo, item in (cfg.get("repo_highlights") or {}).items():
+        repo_l = repo.lower()
+        if repo_l not in allowed:
+            raise ValueError(f"repo_highlights repo not in allowed_repos: {repo}")
+        num = int(item["number"])
+        pr = prs_by_key.get((repo_l, num))
+        if pr is None:
+            raise ValueError(f"repo_highlights PR not found in verified merged PRs: {repo}#{num}")
+        out[repo_l] = {"pr": pr, "summary": str(item["summary"])}
+    return out
+
+
+def compute_metrics(prs: list[dict], cfg: dict, now: datetime) -> dict:
+    by_repo: dict[str, dict] = {}
+    cutoff_30 = now - timedelta(days=30)
+    merged_30d = 0
+    total_add = 0
+    total_del = 0
+    total_files = 0
+    lang_counts: Counter[str] = Counter()
+    focus_counts: Counter[str] = Counter()
+
+    for pr in prs:
+        entry = by_repo.setdefault(
+            pr["repo"],
+            {"repo": pr["repo"], "merged": 0, "additions": 0, "deletions": 0, "files": 0, "stars": pr["stars"], "language": pr["language"]},
+        )
+        entry["merged"] += 1
+        entry["additions"] += pr["additions"]
+        entry["deletions"] += pr["deletions"]
+        entry["files"] += pr["changedFiles"]
+        entry["stars"] = max(entry["stars"], pr["stars"])
+        total_add += pr["additions"]
+        total_del += pr["deletions"]
+        total_files += pr["changedFiles"]
+        if datetime.fromisoformat(pr["mergedAt"].replace("Z", "+00:00")) >= cutoff_30:
+            merged_30d += 1
+        lang_counts[classify_language(pr)] += 1
+        focus_counts[classify_focus(pr)] += 1
+
+    repo_list = sorted(by_repo.values(), key=lambda r: (-r["merged"], -r["additions"], -r["stars"], r["repo"]))
+    sorted_by_merge = sorted(prs, key=lambda p: (p["mergedAt"], p["repo"], p["number"]))
+    first_dt = datetime.fromisoformat(sorted_by_merge[0]["mergedAt"].replace("Z", "+00:00"))
+    last_dt = datetime.fromisoformat(sorted_by_merge[-1]["mergedAt"].replace("Z", "+00:00"))
+    if (first_dt.year, first_dt.month) == (last_dt.year, last_dt.month):
+        date_span = last_dt.strftime("%b %Y")
+    elif first_dt.year == last_dt.year:
+        date_span = f"{first_dt.strftime('%b')} to {last_dt.strftime('%b %Y')}"
+    else:
+        date_span = f"{first_dt.strftime('%b %Y')} to {last_dt.strftime('%b %Y')}"
+
+    # Group allowlisted repos into configured engineering domains.
+    by_repo_lower = {k.lower(): v for k, v in by_repo.items()}
+    assigned: set[str] = set()
+    domains: list[dict] = []
+    for dom in cfg.get("domains") or []:
+        active_repos = [by_repo_lower[r.lower()] for r in dom["repos"] if r.lower() in by_repo_lower]
+        for r in active_repos:
+            assigned.add(r["repo"].lower())
+        if active_repos:
+            domains.append({
+                "name": dom["name"],
+                "repos": len(active_repos),
+                "merged": sum(r["merged"] for r in active_repos),
+                "additions": sum(r["additions"] for r in active_repos),
+            })
+    unassigned = [v for k, v in by_repo_lower.items() if k not in assigned]
+    if unassigned:
+        domains.append({
+            "name": "Other",
+            "repos": len(unassigned),
+            "merged": sum(r["merged"] for r in unassigned),
+            "additions": sum(r["additions"] for r in unassigned),
+        })
+    domains.sort(key=lambda d: (-d["merged"], -d["repos"], d["name"]))
+
+    # 4-tone CVD-safe language strip: Python, Rust, TypeScript, and Java/Swift/R/C/Other.
+    py_n = lang_counts.get("Python", 0)
+    rs_n = lang_counts.get("Rust", 0)
+    ts_n = lang_counts.get("TypeScript", 0)
+    jv_n = lang_counts.get("Java", 0)
+    sw_n = lang_counts.get("Swift", 0)
+    rc_n = lang_counts.get("R / C", 0)
+    ot_n = lang_counts.get("Other", 0)
+    language_strip = [
+        {"name": "Python", "count": py_n},
+        {"name": "Rust", "count": rs_n},
+        {"name": "TypeScript", "count": ts_n},
+        {"name": "Other", "count": jv_n + sw_n + rc_n + ot_n},
+    ]
+    language_legend = [
+        {"name": "Python", "count": py_n},
+        {"name": "Rust", "count": rs_n},
+        {"name": "TypeScript", "count": ts_n},
+        {"name": "Java", "count": jv_n},
+        {"name": "Swift", "count": sw_n},
+        {"name": "R, C & Docs", "count": rc_n + ot_n},
+    ]
+
+    focus_mix = sorted(
+        ({"name": name, "count": focus_counts.get(name, 0)} for name in FOCUS_ORDER),
+        key=lambda x: (-x["count"], x["name"]),
+    )
+
+    return {
+        "all_prs": prs,
+        "total_merged": len(prs),
+        "total_repos": len(repo_list),
+        "combined_stars": sum(r["stars"] for r in repo_list),
+        "total_additions": total_add,
+        "total_deletions": total_del,
+        "total_files": total_files,
+        "merged_30d": merged_30d,
+        "date_span": date_span,
+        "repos": repo_list,
+        "repos_by_name": by_repo_lower,
+        "prs_by_key": {(p["repo"].lower(), int(p["number"])): p for p in prs},
+        "latest_prs": list(reversed(sorted_by_merge)),
+        "domains": domains,
+        "language_strip": language_strip,
+        "language_legend": language_legend,
+        "focus_mix": focus_mix,
+    }
 
 
 def esc(text: str) -> str:
@@ -279,268 +452,73 @@ def safe_md_cell(text: str, limit: int = 92) -> str:
     if clipped.count("`") % 2 == 1:
         clipped = clipped.replace("`", "")
     return (
-        clipped.replace("<", "&lt;").replace(">", "&gt;")
-        .replace("[", "\\[").replace("]", "\\]").replace("|", "\\|")
+        clipped.replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace("[", "\\[")
+        .replace("]", "\\]")
+        .replace("|", "\\|")
     )
-
-
-def compute_metrics(prs: list[dict], now: datetime) -> dict:
-    by_repo: dict[str, dict] = {}
-    cutoff_30 = now - timedelta(days=30)
-    merged_30d = 0
-    for pr in prs:
-        entry = by_repo.setdefault(
-            pr["repo"], {"repo": pr["repo"], "merged": 0, "stars": pr["stars"], "language": pr["language"]}
-        )
-        entry["merged"] += 1
-        entry["stars"] = max(entry["stars"], pr["stars"])
-        if datetime.fromisoformat(pr["mergedAt"].replace("Z", "+00:00")) >= cutoff_30:
-            merged_30d += 1
-    repo_list = sorted(by_repo.values(), key=lambda r: (-r["merged"], -r["stars"], r["repo"]))
-    sorted_by_merge = sorted(prs, key=lambda p: (p["mergedAt"], p["repo"], p["number"]))
-    first_dt = datetime.fromisoformat(sorted_by_merge[0]["mergedAt"].replace("Z", "+00:00"))
-    last_dt = datetime.fromisoformat(sorted_by_merge[-1]["mergedAt"].replace("Z", "+00:00"))
-    if (first_dt.year, first_dt.month) == (last_dt.year, last_dt.month):
-        date_span = last_dt.strftime("%b %Y")
-    elif first_dt.year == last_dt.year:
-        date_span = f"{first_dt.strftime('%b')} to {last_dt.strftime('%b %Y')}"
-    else:
-        date_span = f"{first_dt.strftime('%b %Y')} to {last_dt.strftime('%b %Y')}"
-    return {
-        "total_merged": len(prs), "total_repos": len(repo_list),
-        "combined_stars": sum(r["stars"] for r in repo_list),
-        "merged_30d": merged_30d,
-        "date_span": date_span,
-        "repos": repo_list, "repos_by_name": {k.lower(): v for k, v in by_repo.items()},
-        "prs_by_key": {(p["repo"].lower(), int(p["number"])): p for p in prs},
-        "latest_prs": list(reversed(sorted_by_merge)),
-    }
-
-
-def _repo_tier_counts(metrics: dict, impact_map: dict[tuple[str, int], str]) -> dict[str, Counter[str]]:
-    counts: dict[str, Counter[str]] = {r["repo"].lower(): Counter() for r in metrics["repos"]}
-    for key, pr in metrics["prs_by_key"].items():
-        tier = impact_map.get(key)
-        bucket = "core" if tier == "Core" else ("high" if tier == "High value" else "other")
-        counts[pr["repo"].lower()][bucket] += 1
-    return counts
-
-
-def _validate_highlights(
-    cfg: dict,
-    allowed: set[str],
-    prs_by_key: dict[tuple[str, int], dict],
-    impact_map: dict[tuple[str, int], str],
-) -> list[dict]:
-    out: list[dict] = []
-    for item in cfg["highlighted_prs"]:
-        repo = str(item["repo"])
-        num = int(item["number"])
-        key = (repo.lower(), num)
-        if key[0] not in allowed:
-            raise ValueError(f"highlighted_prs repo not in allowed_repos: {repo}#{num}")
-        pr = prs_by_key.get(key)
-        if pr is None:
-            raise ValueError(f"highlighted_prs not found in verified merged PRs: {repo}#{num}")
-        tier = str(item.get("tier") or "")
-        if tier not in {"Core", "High value"}:
-            raise ValueError(f"highlighted_prs tier must be Core or High value for {repo}#{num}, got {tier!r}")
-        if impact_map.get(key) != tier:
-            raise ValueError(f"highlighted_prs tier {tier!r} disagrees with impact_tiers for {repo}#{num}")
-        out.append({**item, "pr": pr, "tier": tier})
-    return out
-
-
-def _bar_segments(rc: Counter[str], fill_w: float, c: dict[str, str]) -> list[tuple[str, float]]:
-    total_r = max(rc["core"] + rc["high"] + rc["other"], 1)
-    raw = [("core", rc["core"], c["core"]), ("high", rc["high"], c["high"]), ("other", rc["other"], c["other"])]
-    active = [(k, cnt, col) for k, cnt, col in raw if cnt > 0]
-    if not active:
-        return []
-    widths: dict[str, float] = {}
-    for k, cnt, _col in active:
-        w = (cnt / total_r) * fill_w
-        if k in ("core", "high"):
-            w = max(w, 1.5)
-        widths[k] = w
-    if "other" in widths and len(active) > 1:
-        used = sum(v for k, v in widths.items() if k != "other")
-        if used < fill_w:
-            widths["other"] = fill_w - used
-        else:
-            widths["other"] = 0.0
-    total_w = sum(widths.values())
-    scale = fill_w / total_w if total_w > 0 else 1.0
-    return [(col, widths[k] * scale) for k, _cnt, col in active if widths[k] > 0.0]
-
-
-def render_dashboard_svg(
-    metrics: dict,
-    highlights: list[dict],
-    impact_map: dict[tuple[str, int], str],
-    outlines: dict[str, list],
-    theme_name: str,
-    updated_date: str,
-) -> str:
-    c = THEMES[theme_name]
-    w, h = 840, 476
-    repo_tiers = _repo_tier_counts(metrics, impact_map)
-    core_total = sum(1 for t in impact_map.values() if t == "Core")
-    high_total = sum(1 for t in impact_map.values() if t == "High value")
-    top_repos = metrics["repos"][:5]
-    max_merged = max((r["merged"] for r in top_repos), default=1)
-    remaining = max(0, metrics["total_repos"] - len(top_repos))
-
-    parts: list[str] = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
-        f'role="img" aria-labelledby="dash-title dash-desc">',
-        "  <title id=\"dash-title\">Greg Lum open-source work</title>",
-        f'  <desc id="dash-desc">{metrics["total_merged"]} merged public upstream pull requests across '
-        f'{metrics["total_repos"]} repositories ({fmt_compact(metrics["combined_stars"])} combined stars). '
-        f'{core_total} core and {high_total} high value. Updated {esc(updated_date)} UTC.</desc>',
-        "  <defs>",
-    ]
-    bar_x, bar_max_w = 202.0, 152.0
-    bar_fill_ws: list[float] = []
-    for idx, repo_row in enumerate(top_repos):
-        ry = 254 + idx * 32
-        fill_w = max(8.0, (max(repo_row["merged"], 1) / max_merged) * bar_max_w)
-        bar_fill_ws.append(fill_w)
-        parts.append(f'    <clipPath id="rbar-{idx}"><rect x="{bar_x:.0f}" y="{ry - 7}" width="{fill_w:.1f}" height="8" rx="2"/></clipPath>')
-    parts.extend([
-        "  </defs>",
-        f"  <style>.sans{{font-family:{FONT_SANS};}}.mono{{font-family:{FONT_MONO};}}</style>",
-        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="20" fill="{c["sheet"]}" stroke="{c["sheet_border"]}" stroke-width="1"/>',
-        # Left editorial zone: signature Kuroform hairline + primary tick, Shelfwake display head.
-        f'  <line x1="36" y1="34.5" x2="396" y2="34.5" stroke="{c["divider"]}" stroke-width="1"/>',
-        f'  <rect x="36" y="33" width="28" height="3" rx="1.5" fill="{c["accent"]}"/>',
-        render_shelfwake_text(outlines, "Open-source work", 36.0, 78.0, 34.0, c["fg"]),
-        f'  <text x="36" y="102" class="sans" font-size="12.5" fill="{c["muted"]}">{esc(metrics["date_span"])} \u00b7 Public merged PRs</text>',
-    ])
-
-    stat_items = [
-        (str(metrics["total_merged"]), "MERGED"),
-        (str(metrics["total_repos"]), "REPOS"),
-        (fmt_whole_k(metrics["combined_stars"]), "REPO STARS"),
-    ]
-    stat_size = 48.0
-    stat_ws = [measure_shelfwake(outlines, val_str, stat_size) for val_str, _ in stat_items]
-    col_span = 360.0  # x=36..396
-    stat_gap = max(24.0, (col_span - sum(stat_ws)) / max(len(stat_items) - 1, 1))
-    stat_x = 36.0
-    for (val_str, label), vw in zip(stat_items, stat_ws):
-        parts.append(render_shelfwake_text(outlines, val_str, stat_x, 162.0, stat_size, c["fg"]))
-        parts.append(f'  <text x="{stat_x:.1f}" y="183" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.06em" fill="{c["muted"]}">{esc(label)}</text>')
-        stat_x += vw + stat_gap
-
-    parts.extend([
-        f'  <line x1="36" y1="206.5" x2="396" y2="206.5" stroke="{c["divider"]}" stroke-width="1"/>',
-        f'  <text x="36" y="230" class="sans" font-size="12" font-weight="600" fill="{c["muted"]}">Impact by repo</text>',
-        f'  <rect x="239" y="222.5" width="7" height="7" rx="2" fill="{c["core"]}"/>',
-        f'  <text x="250" y="230" class="sans" font-size="10.5" fill="{c["muted"]}">Core</text>',
-        f'  <rect x="285" y="222.5" width="7" height="7" rx="2" fill="{c["high"]}"/>',
-        f'  <text x="296" y="230" class="sans" font-size="10.5" fill="{c["muted"]}">High value</text>',
-        f'  <rect x="357" y="222.5" width="7" height="7" rx="2" fill="{c["other"]}"/>',
-        f'  <text x="368" y="230" class="sans" font-size="10.5" fill="{c["muted"]}">Other</text>',
-    ])
-
-    for idx, (repo_row, fill_w) in enumerate(zip(top_repos, bar_fill_ws)):
-        ry = 254 + idx * 32
-        segs = _bar_segments(repo_tiers[repo_row["repo"].lower()], fill_w, c)
-        parts.extend([
-            f'  <text x="36" y="{ry}" class="sans" font-size="12" font-weight="500" fill="{c["fg"]}">{esc(truncate(repo_row["repo"], 26))}</text>',
-            f'  <rect x="{bar_x:.0f}" y="{ry - 7}" width="{bar_max_w:.0f}" height="8" rx="2" fill="{c["track"]}"/>',
-            f'  <g clip-path="url(#rbar-{idx})">',
-        ])
-        cx = bar_x
-        for seg_i, (col, sw) in enumerate(segs):
-            parts.append(f'    <rect x="{cx:.2f}" y="{ry - 7}" width="{sw:.2f}" height="8" fill="{col}"/>')
-            if seg_i < len(segs) - 1 and fill_w >= 48.0 and sw >= 3.0 and segs[seg_i + 1][1] >= 3.0:
-                parts.append(f'    <rect x="{cx + sw - 0.75:.2f}" y="{ry - 7}" width="0.75" height="8" fill="{c["sheet"]}"/>')
-            cx += sw
-        parts.extend([
-            "  </g>",
-            f'  <text x="396" y="{ry}" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="{c["fg"]}">{repo_row["merged"]}</text>',
-        ])
-
-    parts.append(
-        f'  <text x="36" y="414" class="sans" font-size="11.5" fill="{c["muted"]}">+{remaining} more repos \u00b7 {metrics["merged_30d"]} merged in last 30 days</text>'
-    )
-
-    # Right elevated panel: exact Kuroform Slate card (rx=12, 1px hairline border, no shadow).
-    parts.extend([
-        f'  <rect x="428.5" y="32.5" width="375" height="390" rx="12" fill="{c["surface"]}" stroke="{c["surface_border"]}" stroke-width="1"/>',
-        f'  <text x="448" y="60" class="sans" font-size="12" font-weight="600" fill="{c["muted"]}">Highlights</text>',
-        f'  <text x="784" y="60" text-anchor="end" class="mono" font-size="11.5" fill="{c["fg"]}">{core_total} core \u00b7 {high_total} high value</text>',
-        f'  <line x1="448" y1="74.5" x2="784" y2="74.5" stroke="{c["divider"]}" stroke-width="1"/>',
-    ])
-
-    for idx, item in enumerate(highlights[:5]):
-        band_top = 74.5 + idx * 60.0
-        if idx > 0:
-            parts.append(f'  <line x1="448" y1="{band_top:.1f}" x2="784" y2="{band_top:.1f}" stroke="{c["divider"]}" stroke-width="1"/>')
-        tier = item["tier"]
-        is_core = tier == "Core"
-        pw = 46 if is_core else 70
-        pill_bg = c["core_bg"] if is_core else c["high_bg"]
-        pill_fg = c["core"] if is_core else c["high"]
-        tx = 448 + pw + 10
-        pr = item["pr"]
-        merged_lbl = datetime.fromisoformat(pr["mergedAt"].replace("Z", "+00:00")).strftime("%b %d")
-        card_title = truncate(str(item.get("card_title") or pr["title"]), 34)
-        meta_text = truncate(f'{pr["repo"]} #{pr["number"]} \u00b7 {merged_lbl}', 44)
-        parts.extend([
-            f'  <rect x="448" y="{band_top + 11.5:.1f}" width="{pw}" height="20" rx="10" fill="{pill_bg}"/>',
-            f'  <text x="{448 + pw / 2:.1f}" y="{band_top + 25.0:.1f}" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="{pill_fg}">{esc(tier)}</text>',
-            f'  <text x="{tx}" y="{band_top + 25.5:.1f}" class="sans" font-size="12.5" font-weight="600" fill="{c["fg"]}">{esc(card_title)}</text>',
-            f'  <text x="{tx}" y="{band_top + 45.5:.1f}" class="mono" font-size="10.5" fill="{c["muted"]}">{esc(meta_text)}</text>',
-        ])
-
-    parts.extend([
-        '  <line x1="448" y1="374.5" x2="784" y2="374.5" stroke="' + c["divider"] + '" stroke-width="1"/>',
-        f'  <text x="448" y="402" class="sans" font-size="11" fill="{c["muted"]}">Full PR links below \u00b7 public merges only</text>',
-        # Sheet footer with Kuroform 4-point diamond mark.
-        f'  <path d="M42 442.5 L47.5 448 L42 453.5 L36.5 448 Z" fill="{c["accent"]}"/>',
-        f'  <text x="55" y="452" class="sans" font-size="11.5" font-weight="500" fill="{c["muted"]}">greglum.com</text>',
-        f'  <text x="804" y="452" text-anchor="end" class="mono" font-size="11" fill="{c["muted"]}">Updated {esc(updated_date)} UTC</text>',
-        "</svg>",
-        "",
-    ])
-    return "\n".join(parts)
 
 
 def render_readme(
-    cfg: dict, metrics: dict, highlights: list[dict], impact_map: dict[tuple[str, int], str], updated_date: str
+    cfg: dict,
+    metrics: dict,
+    highlights: list[dict],
+    repo_highlights: dict[str, dict],
+    impact_map: dict[tuple[str, int], str],
+    flagship_count: int,
+    updated_date: str,
 ) -> str:
-    core_total = sum(1 for t in impact_map.values() if t == "Core")
-    high_total = sum(1 for t in impact_map.values() if t == "High value")
-    alt_text = (
-        f"Greg Lum open-source work: {metrics['total_merged']} merged public upstream pull requests across "
-        f"{metrics['total_repos']} repositories ({fmt_compact(metrics['combined_stars'])} combined stars, "
-        f"{core_total} core and {high_total} high value). Full PR links in tables below."
+    ov_alt = (
+        f"Greg Lum open-source overview: {metrics['total_merged']} merged public upstream pull requests across "
+        f"{metrics['total_repos']} repositories, {fmt_k(metrics['combined_stars'])} combined stars, "
+        f"+{fmt_k(metrics['total_additions'])} lines shipped, and {flagship_count} flagship PRs."
+    )
+    st_alt = (
+        "Flagship merged engineering outcomes across Unity Catalog, LanceDB, T3 Code, and Lance, "
+        "plus cumulative shipping cadence and engineering focus mix."
     )
     highlight_rows = [
         f"| [{item['pr']['repo']}](https://github.com/{item['pr']['repo']}) | "
-        f"[#{item['pr']['number']}]({item['pr']['url']}) | `{item['tier']}` | {safe_md_cell(item['summary'], 160)} |"
+        f"[#{item['pr']['number']}]({item['pr']['url']}) | {safe_md_cell(item.get('focus') or item['tier'], 30)} | "
+        f"{safe_md_cell(item['summary'], 160)} |"
         for item in highlights
     ]
+
+    prs_by_repo: dict[str, list[dict]] = {}
+    for pr in metrics["all_prs"]:
+        prs_by_repo.setdefault(pr["repo"].lower(), []).append(pr)
+
+    def _standout_rank(pr: dict) -> tuple[int, int, int]:
+        tier = impact_map.get((pr["repo"].lower(), int(pr["number"])), "")
+        tier_rank = 2 if tier == "Core" else (1 if tier == "High value" else 0)
+        return (tier_rank, pr["additions"] + pr["deletions"], int(pr["number"]))
+
+    repo_rows: list[str] = []
+    for r in metrics["repos"]:
+        repo_l = r["repo"].lower()
+        chosen = repo_highlights.get(repo_l)
+        if chosen is not None:
+            sp = chosen["pr"]
+            sp_summary = safe_md_cell(chosen["summary"], 140)
+        else:
+            sp = max(prs_by_repo[repo_l], key=_standout_rank)
+            sp_summary = safe_md_cell(sp["title"], 140)
+        repo_rows.append(
+            f"| [{r['repo']}](https://github.com/{r['repo']}) | {r['merged']} | +{fmt_k(r['additions'])} | "
+            f"[#{sp['number']}]({sp['url']}) {sp_summary} |"
+        )
+
     latest_rows = [
         f"| `{pr['mergedAt'][:10]}` | [{pr['repo']}](https://github.com/{pr['repo']}) | "
         f"[#{pr['number']}]({pr['url']}) {safe_md_cell(pr['title'], 92)} |"
         for pr in metrics["latest_prs"][: int(cfg.get("latest_count", 6))]
     ]
-    core_links: list[str] = []
-    core_names = set()
-    for eco in cfg["core_ecosystems"]:
-        stats = metrics["repos_by_name"].get(eco["repo"].lower())
-        if stats:
-            core_names.add(stats["repo"].lower())
-            core_links.append(f"[{stats['repo']}](https://github.com/{stats['repo']}) ({stats['merged']})")
-    other_count = sum(1 for r in metrics["repos"] if r["repo"].lower() not in core_names)
-    upstream_line = ", ".join(core_links) + (f", and {other_count} more." if other_count else ".")
-    project_links = ", ".join(
-        f"[{p['repo'].split('/', 1)[-1]}](https://github.com/{p['repo']})" for p in cfg["public_projects"]
-    )
+    tool_rows = [
+        f"| [{p['repo'].split('/', 1)[-1]}](https://github.com/{p['repo']}) | "
+        f"{safe_md_cell(p['language'], 24)} | {safe_md_cell(p['description'], 140)} |"
+        for p in cfg["public_projects"]
+    ]
     lines = [
         f"**{cfg['name']}** &middot; {cfg['location']} &middot; "
         f"[{cfg['website'].removeprefix('https://')}]({cfg['website']}) &middot; "
@@ -549,16 +527,32 @@ def render_readme(
         cfg["headline"],
         "",
         "<picture>",
-        '  <source media="(prefers-color-scheme: dark)" srcset="assets/oss-dashboard-dark.svg">',
-        '  <source media="(prefers-color-scheme: light)" srcset="assets/oss-dashboard-light.svg">',
-        f'  <img alt="{esc(alt_text)}" src="assets/oss-dashboard-light.svg" width="840">',
+        '  <source media="(prefers-color-scheme: dark)" srcset="assets/impact-overview-dark.svg">',
+        '  <source media="(prefers-color-scheme: light)" srcset="assets/impact-overview-light.svg">',
+        f'  <img alt="{esc(ov_alt)}" src="assets/impact-overview-light.svg" width="840">',
         "</picture>",
         "",
-        "### Highlighted contributions",
+        "<picture>",
+        '  <source media="(prefers-color-scheme: dark)" srcset="assets/impact-story-dark.svg">',
+        '  <source media="(prefers-color-scheme: light)" srcset="assets/impact-story-light.svg">',
+        f'  <img alt="{esc(st_alt)}" src="assets/impact-story-light.svg" width="840">',
+        "</picture>",
         "",
-        "| Repository | PR | Tier | Impact |",
+        "### Flagship contributions",
+        "",
+        f"*Flagship PR: {cfg['flagship_definition']}*",
+        "",
+        "| Repository | PR | Focus | Impact |",
         "| --- | --- | --- | --- |",
         *highlight_rows,
+        "",
+        "### Contributions by repository",
+        "",
+        "Every public upstream repository with merged contributions and one standout PR from each.",
+        "",
+        "| Repository | Merged | Lines | Standout PR |",
+        "| --- | ---: | ---: | --- |",
+        *repo_rows,
         "",
         "### Latest merged",
         "",
@@ -568,16 +562,17 @@ def render_readme(
         *latest_rows,
         "<!-- latest-merged:end -->",
         "",
-        "### Ecosystems and projects",
+        "### Public tools",
         "",
-        f"**Upstream:** {upstream_line}",
-        "",
-        f"**Public tools:** {project_links}.",
+        "| Project | Language | Summary |",
+        "| --- | --- | --- |",
+        *tool_rows,
         "",
         "---",
         "",
-        f"<sub><a href=\"{cfg['website']}\">greglum.com</a> &middot; "
-        f"<a href=\"{cfg['linkedin']}\">LinkedIn</a> &middot; "
+        f'<sub><a href="{cfg["website"]}">greglum.com</a> &middot; '
+        f'<a href="{cfg["linkedin"]}">LinkedIn</a> &middot; '
+        f'Styled with <a href="https://github.com/greglum/kuroform">Kuroform</a> &middot; '
         f"Public merged upstream PRs only &middot; Updated {updated_date} UTC &middot; "
         f"<code>scripts/update_profile.py</code></sub>",
         "",
@@ -589,7 +584,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=pathlib.Path, default=CONFIG_PATH)
     parser.add_argument("--story-json", type=pathlib.Path, default=None)
-    parser.add_argument("--sync-tiers-from", type=pathlib.Path, default=None)
     parser.add_argument("--today", default=None)
     args = parser.parse_args()
 
@@ -607,24 +601,31 @@ def main() -> None:
         now = datetime.now(timezone.utc)
         updated_date = now.strftime("%Y-%m-%d")
 
-    metrics = compute_metrics(filtered, now)
-    if args.sync_tiers_from is not None:
-        cfg["impact_tiers"] = sync_public_tiers(args.sync_tiers_from, metrics["prs_by_key"], allowed)
-        args.config.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
-
+    metrics = compute_metrics(filtered, cfg, now)
     impact_map = validate_impact_tiers(cfg, allowed, metrics["prs_by_key"])
     highlights = _validate_highlights(cfg, allowed, metrics["prs_by_key"], impact_map)
-    outlines = load_shelfwake()
+    highlighted_keys = {(h["pr"]["repo"].lower(), int(h["pr"]["number"])) for h in highlights}
+    _validate_pillars(cfg, allowed, impact_map, highlighted_keys)
+    repo_highlights = _validate_repo_highlights(cfg, allowed, metrics["prs_by_key"])
+    flagship_count = len(impact_map)
+
+    type_engine = SvgTypeEngine(FONT_ROOT)
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
-        svg = render_dashboard_svg(metrics, highlights, impact_map, outlines, theme, updated_date)
-        (ASSETS_DIR / f"oss-dashboard-{theme}.svg").write_text(svg, encoding="utf-8")
-    README_PATH.write_text(render_readme(cfg, metrics, highlights, impact_map, updated_date), encoding="utf-8")
+        ov_svg = render_overview_svg(metrics, cfg, flagship_count, type_engine, theme, updated_date)
+        (ASSETS_DIR / f"impact-overview-{theme}.svg").write_text(ov_svg, encoding="utf-8")
+        st_svg = render_story_svg(metrics, cfg, type_engine, theme, updated_date)
+        (ASSETS_DIR / f"impact-story-{theme}.svg").write_text(st_svg, encoding="utf-8")
+
+    README_PATH.write_text(
+        render_readme(cfg, metrics, highlights, repo_highlights, impact_map, flagship_count, updated_date),
+        encoding="utf-8",
+    )
     print(
-        f"Generated Kuroform profile: {metrics['total_merged']} merged PRs across "
-        f"{metrics['total_repos']} repos ({fmt_compact(metrics['combined_stars'])} stars), "
-        f"{sum(1 for t in impact_map.values() if t == 'Core')} core, "
-        f"{sum(1 for t in impact_map.values() if t == 'High value')} high value."
+        f"Generated Kuroform v0.4.0 profile: {metrics['total_merged']} merged PRs across "
+        f"{metrics['total_repos']} repos ({fmt_k(metrics['combined_stars'])} stars, "
+        f"+{fmt_k(metrics['total_additions'])} lines, {metrics['total_files']} files, "
+        f"{flagship_count} flagship PRs)."
     )
 
 

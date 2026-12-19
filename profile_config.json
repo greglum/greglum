@@ -5,6 +5,22 @@
   "website": "https://greglum.com",
   "linkedin": "https://www.linkedin.com/in/gregorylum",
   "headline": "Solution Architect and Engineering Team Lead supporting federal healthcare agencies through Deloitte. Outside work I build local-first AI tools in the Kuro Suite and contribute to open-source data, storage, and developer tooling.",
+  "flagship_definition": "Merged upstream PR that ships a new public API, CLI command, or SDK capability, hardens security or authorization, delivers a benchmarked runtime or IO speedup, or resolves a multi-file cross-layer reliability issue with tests.",
+  "ramp_start_date": "2026-11-24",
+  "velocity_milestones": [
+    {
+      "date": "2026-12-18",
+      "label": "Dec 18: UC key rotation"
+    },
+    {
+      "date": "2026-12-16",
+      "label": "Dec 16: LanceDB Python & Node SDKs"
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Dec 15: t3code delta streaming"
+    }
+  ],
   "allowed_repos": [
     "lancedb/lancedb",
     "unitycatalog/unitycatalog",
@@ -25,58 +41,100 @@
     "TanStack/hotkeys",
     "tidyverse/haven"
   ],
-  "core_ecosystems": [
+  "domains": [
     {
-      "repo": "lancedb/lancedb",
-      "focus": "Python, Node.js, and Java SDK reliability, hybrid search, and query performance"
+      "name": "Vector DB & Storage",
+      "repos": ["lancedb/lancedb", "lance-format/lance"]
     },
     {
-      "repo": "unitycatalog/unitycatalog",
-      "focus": "Server credential key rotation, API hardening, and CLI filesystem handling"
+      "name": "Lakehouse & ML Infra",
+      "repos": ["unitycatalog/unitycatalog", "apache/iceberg-python", "mlflow/mlflow"]
     },
     {
-      "repo": "pingdotgg/t3code",
-      "focus": "Multi-provider agent orchestration, delta streaming, and runtime recovery"
+      "name": "AI Agents & Dev Tools",
+      "repos": ["pingdotgg/t3code", "omnigent-ai/omnigent", "vkpdeveloper/vmbridge"]
     },
     {
-      "repo": "lance-format/lance",
-      "focus": "Full-text search performance, v2 reader diagnostics, and mem_wal correctness"
+      "name": "Native macOS & iOS",
+      "repos": ["wesbos/snatch-cam", "heyadam/tango"]
     },
     {
-      "repo": "apache/iceberg-python",
-      "focus": "PyIceberg catalog, schema, and table metadata correctness"
+      "name": "R, Stats & Frontend Viz",
+      "repos": [
+        "JanMarvin/openxlsx2",
+        "TanStack/virtual",
+        "TanStack/charts",
+        "TanStack/hotkeys",
+        "recharts/recharts",
+        "adobe/react-spectrum",
+        "r-lib/conflicted",
+        "tidyverse/haven"
+      ]
+    }
+  ],
+  "flagship_pillars": [
+    {
+      "tag": "unitycatalog #2628",
+      "title": "Key rotation",
+      "receipt": "Previous-key credential encryption (+1,038 lines).",
+      "prs": ["unitycatalog/unitycatalog#2628"]
     },
     {
-      "repo": "JanMarvin/openxlsx2",
-      "focus": "Workbook API features and spreadsheet behavior in R"
+      "tag": "lancedb #5865 \u00b7 #5868",
+      "title": "Python & Node SDKs",
+      "receipt": "AsyncConnection lifecycle & writeParams (+1,941 lines).",
+      "prs": ["lancedb/lancedb#5865", "lancedb/lancedb#5868"]
     },
     {
-      "repo": "TanStack/virtual",
-      "focus": "Virtualization edge cases and TypeScript runtime stability"
+      "tag": "t3code #56325 \u00b7 #54670",
+      "title": "Cross-layer runtime",
+      "receipt": "Delta stream 2,057 to 168 B & restart recovery.",
+      "prs": ["pingdotgg/t3code#56325", "pingdotgg/t3code#54670"]
     },
     {
-      "repo": "mlflow/mlflow",
-      "focus": "Tracking workflows and Python SDK reliability"
+      "tag": "lance #12939 \u00b7 #12819",
+      "title": "Search & IO perf",
+      "receipt": "Batched BM25 stats & deletions 438 to 18.5 ms.",
+      "prs": ["lance-format/lance#12939", "lance-format/lance#12819"]
     }
   ],
   "highlighted_prs": [
     {
       "repo": "unitycatalog/unitycatalog",
       "number": 2628,
+      "focus": "Security",
       "tier": "Core",
       "card_title": "Credential key rotation",
-      "summary": "Added previous-key rotation for server credential encryption keys."
+      "summary": "Added previous-key rotation for server credential encryption keys (+1,038 lines)."
+    },
+    {
+      "repo": "lance-format/lance",
+      "number": 13045,
+      "focus": "Vector Search Perf",
+      "tier": "Core",
+      "card_title": "Bounded IVF segment opens",
+      "summary": "Opened multi-segment batch IVF vector indices concurrently within the backing store's IO budget (+1,154 lines)."
     },
     {
       "repo": "lance-format/lance",
       "number": 12939,
+      "focus": "FTS Performance",
       "tier": "Core",
       "card_title": "Batched BM25 FTS stats",
       "summary": "Batched BM25 full-text search statistics across unfolded compound leaves."
     },
     {
+      "repo": "lance-format/lance",
+      "number": 12819,
+      "focus": "IO Performance",
+      "tier": "High value",
+      "card_title": "Concurrent deletion loads",
+      "summary": "Loaded deletion vectors concurrently during row-offset takes (438 to 18.5 ms at io_parallelism=32)."
+    },
+    {
       "repo": "lancedb/lancedb",
       "number": 5865,
+      "focus": "Python SDK",
       "tier": "Core",
       "card_title": "AsyncConnection lifecycle",
       "summary": "Added reset_background_loop and async context manager lifecycle support for Python AsyncConnection."
@@ -84,20 +142,31 @@
     {
       "repo": "lancedb/lancedb",
       "number": 5868,
+      "focus": "Node.js SDK",
       "tier": "Core",
       "card_title": "Node.js table writeParams",
       "summary": "Exposed writeParams and readParams on Node.js table creation and open paths."
     },
     {
+      "repo": "mlflow/mlflow",
+      "number": 28962,
+      "focus": "Traces V4 Filters",
+      "tier": "Core",
+      "card_title": "Traces V4 numeric filters",
+      "summary": "Added numeric comparison operators (>, <, >=, <=) for Traces V4 assessment filters (+899 lines)."
+    },
+    {
       "repo": "pingdotgg/t3code",
       "number": 56325,
+      "focus": "Runtime Perf",
       "tier": "Core",
       "card_title": "Streaming linked-thread deltas",
-      "summary": "Streamed linked-thread updates as incremental text deltas across server and client runtimes."
+      "summary": "Streamed linked-thread updates as incremental text deltas (2,057 to 168 B/tick across 4 layers)."
     },
     {
       "repo": "pingdotgg/t3code",
       "number": 54670,
+      "focus": "Session Recovery",
       "tier": "Core",
       "card_title": "Unread steers across restarts",
       "summary": "Carried unread steering messages across Codex session restarts."
@@ -105,18 +174,86 @@
     {
       "repo": "JanMarvin/openxlsx2",
       "number": 1750,
+      "focus": "R Workbook API",
       "tier": "Core",
       "card_title": "Workbook unfreeze_pane API",
       "summary": "Added wb_unfreeze_pane() and wbWorkbook$unfreeze_pane() workbook APIs."
-    },
-    {
-      "repo": "lancedb/lancedb",
-      "number": 5855,
-      "tier": "High value",
-      "card_title": "Java ArrowIpc result reader",
-      "summary": "Added an ArrowIpc reader utility for Java query result bytes."
     }
   ],
+  "repo_highlights": {
+    "lancedb/lancedb": {
+      "number": 5868,
+      "summary": "Exposed writeParams and readParams on Node.js table creation and open (+988 lines)."
+    },
+    "unitycatalog/unitycatalog": {
+      "number": 2628,
+      "summary": "Added previous-key rotation for server credential encryption keys (+1,038 lines)."
+    },
+    "pingdotgg/t3code": {
+      "number": 56325,
+      "summary": "Streamed linked-thread updates as incremental text deltas (2,057 to 168 B/tick)."
+    },
+    "wesbos/snatch-cam": {
+      "number": 110,
+      "summary": "Kept interrupted takes retryable when movie duration read fails."
+    },
+    "lance-format/lance": {
+      "number": 13045,
+      "summary": "Bounded concurrent segment opens in batch IVF vector search (+1,154 lines)."
+    },
+    "heyadam/tango": {
+      "number": 77,
+      "summary": "Added a WebSocket patch and Mac/iOS host runtime for text and JSON streams (+881 lines)."
+    },
+    "JanMarvin/openxlsx2": {
+      "number": 1750,
+      "summary": "Added wb_unfreeze_pane() and wbWorkbook$unfreeze_pane() workbook APIs (+410 lines)."
+    },
+    "apache/iceberg-python": {
+      "number": 4845,
+      "summary": "Added the pyiceberg expire-snapshots CLI command (+302 lines)."
+    },
+    "TanStack/virtual": {
+      "number": 1484,
+      "summary": "Prevented removed Lit virtualizer hosts from re-attaching scroll observers."
+    },
+    "vkpdeveloper/vmbridge": {
+      "number": 111,
+      "summary": "Skipped malformed boxd metadata files during server inventory listing."
+    },
+    "TanStack/charts": {
+      "number": 163,
+      "summary": "Added a Gantt catalog recipe with nested phases and dependencies (+1,088 lines)."
+    },
+    "mlflow/mlflow": {
+      "number": 28962,
+      "summary": "Added numeric comparison operators for Traces V4 assessment filters (+899 lines)."
+    },
+    "r-lib/conflicted": {
+      "number": 137,
+      "summary": "Forwarded ? and help() lookups for automatically resolved conflicts."
+    },
+    "TanStack/hotkeys": {
+      "number": 383,
+      "summary": "Preserved Solid app hotkey list rows when another hotkey changes."
+    },
+    "adobe/react-spectrum": {
+      "number": 10605,
+      "summary": "Threw explicit errors on duplicate keys in collections."
+    },
+    "recharts/recharts": {
+      "number": 7813,
+      "summary": "Rendered the Radar polar cursor during keyboard navigation."
+    },
+    "tidyverse/haven": {
+      "number": 875,
+      "summary": "Recorded file encoding in meta() for sas7bdat and sav files."
+    },
+    "omnigent-ai/omnigent": {
+      "number": 18117,
+      "summary": "Preserved the active session model on SDK title fallback."
+    }
+  },
   "public_projects": [
     {
       "repo": "greglum/kuro-keep",
@@ -153,8 +290,12 @@
   "impact_tiers": {
     "JanMarvin/openxlsx2#1750": "Core",
     "JanMarvin/openxlsx2#1757": "High value",
+    "apache/iceberg-python#4845": "High value",
+    "heyadam/tango#77": "High value",
+    "lance-format/lance#12819": "High value",
     "lance-format/lance#12823": "High value",
     "lance-format/lance#12939": "Core",
+    "lance-format/lance#13045": "Core",
     "lancedb/lancedb#5855": "High value",
     "lancedb/lancedb#5864": "High value",
     "lancedb/lancedb#5865": "Core",
@@ -165,6 +306,7 @@
     "lancedb/lancedb#6170": "High value",
     "lancedb/lancedb#6197": "High value",
     "lancedb/lancedb#6208": "High value",
+    "mlflow/mlflow#28962": "Core",
     "pingdotgg/t3code#54670": "Core",
     "pingdotgg/t3code#56151": "High value",
     "pingdotgg/t3code#56182": "High value",
