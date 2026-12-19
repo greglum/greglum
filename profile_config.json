@@ -7,6 +7,7 @@
   "headline": "Solution Architect and Engineering Team Lead supporting federal healthcare agencies through Deloitte. Outside work I build local-first AI tools in the Kuro Suite and contribute to open-source data, storage, and developer tooling.",
   "flagship_definition": "Merged upstream PR that ships a new public API, CLI command, or SDK capability, hardens security or authorization, delivers a benchmarked runtime or IO speedup, or resolves a multi-file cross-layer reliability issue with tests.",
   "ramp_start_date": "2026-11-24",
+  "ramp_window_days": 60,
   "velocity_milestones": [
     {
       "date": "2026-12-18",

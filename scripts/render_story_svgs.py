@@ -158,11 +158,18 @@ def render_overview_svg(
         more_txt = f"+{rem} more {r_word} \u00b7 {', '.join(shown)}{suffix}"
         body.append(t.text("serif_italic_400", t.truncate_to_width("serif_italic_400", more_txt, 11.0, 442.0), 36.0, 454.0, 11.0, c["muted"]))
 
-    # Right top: 5 engineering domains.
-    body.append(t.text("sans_600", "Ecosystem breadth", 516.0, 230.0, 12.5, c["fg"], tracking_em=-0.01))
-    body.append(t.text("sans_400", f'{metrics["total_repos"]} repos in 5 domains', 804.0, 230.0, 10.5, c["muted"], anchor="end", tnum=True))
-
+    # Right top: dynamic engineering domains.
+    total_domains = len(metrics["domains"])
     domains = metrics["domains"][:5]
+    d_word = "domain" if total_domains == 1 else "domains"
+    dom_hdr = (
+        f'{metrics["total_repos"]} repos \u00b7 top 5 of {total_domains} domains'
+        if total_domains > 5
+        else f'{metrics["total_repos"]} repos in {total_domains} {d_word}'
+    )
+    body.append(t.text("sans_600", "Ecosystem breadth", 516.0, 230.0, 12.5, c["fg"], tracking_em=-0.01))
+    body.append(t.text("sans_400", dom_hdr, 804.0, 230.0, 10.5, c["muted"], anchor="end", tnum=True))
+
     max_dom = max((d["merged"] for d in domains), default=1)
     dom_w = 288.0
     for idx, dom in enumerate(domains):
@@ -308,8 +315,10 @@ def render_story_svg(
 
     body.append(t.text("sans_600", "Cumulative merged PRs", 36.0, 255.0, 12.5, c["fg"], tracking_em=-0.01))
     last_dt = datetime.fromisoformat(metrics["latest_prs"][0]["mergedAt"].replace("Z", "+00:00")).date()
-    cfg_start = cfg.get("ramp_start_date")
-    start_dt = date.fromisoformat(cfg_start) if cfg_start else last_dt - timedelta(days=25)
+    window_days = int(cfg.get("ramp_window_days") or 60)
+    rolling_start = last_dt - timedelta(days=window_days)
+    cfg_start = date.fromisoformat(cfg["ramp_start_date"]) if cfg.get("ramp_start_date") else rolling_start
+    start_dt = max(cfg_start, rolling_start)
     if last_dt < start_dt:
         start_dt = last_dt - timedelta(days=25)
     prior_dates, series = _compute_daily_ramp(metrics["all_prs"], start_dt, last_dt)
@@ -326,19 +335,29 @@ def render_story_svg(
     px0, px1 = 66.0, 474.0
     py0, py1 = 278.0, 404.0  # y0=top, y1=baseline
     max_cum = max(metrics["total_merged"], 100)
-    y_top = ((max_cum + 49) // 50) * 50
-    if y_top < 350 and max_cum >= 300:
-        y_top = 350
+    if max_cum <= 350:
+        step = 100
+    elif max_cum <= 700:
+        step = 200
+    elif max_cum <= 1400:
+        step = 250
+    else:
+        step = 500
+    half = max(step // 2, 50)
+    y_top = ((int(max_cum * 1.08) + half - 1) // half) * half
+    ticks = list(range(0, y_top + 1, step))
+    if ticks[-1] == y_top and y_top - max_cum < step * 0.25:
+        y_top += half
+
+    span = max((last_dt - start_dt).days, 1)
 
     def x_for(d: date) -> float:
-        span = max((last_dt - start_dt).days, 1)
         return px0 + ((d - start_dt).days / span) * (px1 - px0)
 
     def y_for(val: float) -> float:
         return py1 - (val / y_top) * (py1 - py0)
 
-    # Horizontal gridlines (0, 100, 200, 300)
-    ticks = [v for v in (0, 100, 200, 300) if v <= y_top]
+    # Horizontal gridlines scaled dynamically to y_top.
     for tv in ticks:
         ty = y_for(tv)
         stroke = c["surface_border"] if tv == 0 else c["grid"]
@@ -346,13 +365,14 @@ def render_story_svg(
         body.append(t.text("sans_400", str(tv), px0 - 8.0, ty + 3.5, 10.0, c["muted"], anchor="end", tnum=True))
 
     # Daily merge bars on the shared cumulative y-axis (daily <= cumulative always holds).
+    bar_w = 4.0 if span <= 35 else max(2.0, min(4.0, (px1 - px0) / (span * 1.8)))
     for d, dn, _cm in series:
         if dn <= 0:
             continue
         sx = x_for(d)
         stem_y = y_for(dn)
         stem_h = max(2.0, py1 - stem_y)
-        body.append(f'  <rect x="{sx - 2.0:.2f}" y="{py1 - stem_h:.2f}" width="4" height="{stem_h:.2f}" rx="1" fill="{c["blue"]}" fill-opacity="0.48"/>')
+        body.append(f'  <rect x="{sx - bar_w / 2.0:.2f}" y="{py1 - stem_h:.2f}" width="{bar_w:.2f}" height="{stem_h:.2f}" rx="1" fill="{c["blue"]}" fill-opacity="0.48"/>')
 
     # Cumulative step/line path + subtle area fill.
     pts = [(x_for(d), y_for(cm)) for d, _dn, cm in series]
@@ -361,13 +381,15 @@ def render_story_svg(
     body.append(f'  <path d="{area_d}" fill="{c["primary"]}" fill-opacity="{c["area_opacity"]}"/>')
     body.append(f'  <path d="{line_d}" fill="none" stroke="{c["primary"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
 
-    # X-axis labels: endpoints plus interior weekly ticks clear of endpoints.
+    # X-axis labels: endpoints plus interior ticks clear of endpoints.
+    tick_step = 7 if span <= 35 else 14
+    min_edge_gap = 4 if span <= 35 else 8
     label_dates: list[date] = [start_dt]
-    cur_tick = start_dt + timedelta(days=7)
+    cur_tick = start_dt + timedelta(days=tick_step)
     while cur_tick < last_dt:
-        if (cur_tick - start_dt).days >= 4 and (last_dt - cur_tick).days >= 4:
+        if (cur_tick - start_dt).days >= min_edge_gap and (last_dt - cur_tick).days >= min_edge_gap:
             label_dates.append(cur_tick)
-        cur_tick += timedelta(days=7)
+        cur_tick += timedelta(days=tick_step)
     if last_dt != start_dt:
         label_dates.append(last_dt)
     for ld in label_dates:

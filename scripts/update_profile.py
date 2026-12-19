@@ -18,11 +18,14 @@ into static vector SVG paths compatible with GitHub's Camo CSP.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
+import os
 import pathlib
 import re
 import subprocess
+import tempfile
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 
@@ -580,11 +583,130 @@ def render_readme(
     return "\n".join(lines)
 
 
+def sync_scores_into_config(
+    cfg: dict,
+    scores_path: pathlib.Path,
+    allowed: set[str],
+    prs_by_key: dict[tuple[str, int], dict],
+) -> bool:
+    """Promote allowlisted merged core/high-value PRs in memory from a local scores JSON file."""
+    raw = json.loads(scores_path.read_text(encoding="utf-8"))
+    tier_map = {"core": "Core", "high-value": "High value"}
+    rank = {"High value": 1, "Core": 2}
+    tiers = dict(cfg.get("impact_tiers") or {})
+    existing_by_lower = {k.lower(): k for k in tiers}
+    upgraded_keys: dict[tuple[str, int], str] = {}
+    changed = False
+    for row in raw.get("rows") or []:
+        if not isinstance(row, dict):
+            continue
+        mapped = tier_map.get(str(row.get("tier") or "").strip().lower())
+        repo = str(row.get("repo") or "").strip()
+        if not mapped or not repo or row.get("number") is None:
+            continue
+        repo_l = repo.lower()
+        if repo_l not in allowed:
+            continue
+        num = int(row["number"])
+        pr = prs_by_key.get((repo_l, num))
+        if pr is None:
+            continue
+        canonical_key = f"{pr['repo']}#{num}"
+        key_l = canonical_key.lower()
+        existing_key = existing_by_lower.get(key_l)
+        if existing_key is None:
+            tiers[canonical_key] = mapped
+            existing_by_lower[key_l] = canonical_key
+            upgraded_keys[(repo_l, num)] = mapped
+            changed = True
+        elif rank[mapped] > rank.get(tiers[existing_key], 0):
+            tiers[existing_key] = mapped
+            upgraded_keys[(repo_l, num)] = mapped
+            changed = True
+    if changed:
+        cfg["impact_tiers"] = dict(sorted(tiers.items()))
+        for item in cfg.get("highlighted_prs") or []:
+            key = (str(item.get("repo") or "").lower(), int(item["number"]))
+            new_tier = upgraded_keys.get(key)
+            if new_tier and rank.get(new_tier, 0) > rank.get(str(item.get("tier") or ""), 0):
+                item["tier"] = new_tier
+    return changed
+
+
+def _write_json_atomic(path: pathlib.Path, obj: dict, *, indent: int | None = None) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=".tmp-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            if indent is not None:
+                json.dump(obj, fh, indent=indent)
+            else:
+                json.dump(obj, fh, sort_keys=True)
+            fh.write("\n")
+        os.replace(tmp_name, path)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+
+
+def compute_data_signature(
+    cfg: dict,
+    metrics: dict,
+    impact_map: dict[tuple[str, int], str],
+    flagship_count: int,
+) -> str:
+    """Stable SHA-256 over rendered data excluding updated_date and raw star jitter."""
+    latest_count = int(cfg.get("latest_count", 6))
+    payload = {
+        "total_merged": metrics["total_merged"],
+        "total_repos": metrics["total_repos"],
+        "merged_30d": metrics["merged_30d"],
+        "combined_stars_k": fmt_k(metrics["combined_stars"]),
+        "total_additions_k": fmt_k(metrics["total_additions"]),
+        "total_files": metrics["total_files"],
+        "flagship_count": flagship_count,
+        "date_span": metrics["date_span"],
+        "repos": [[r["repo"], r["merged"], fmt_k(r["additions"])] for r in metrics["repos"]],
+        "domains": metrics["domains"],
+        "language_strip": metrics["language_strip"],
+        "language_legend": metrics["language_legend"],
+        "focus_mix": metrics["focus_mix"],
+        "latest_prs": [
+            [p["repo"], p["number"], p["title"], p["mergedAt"][:10]]
+            for p in metrics["latest_prs"][:latest_count]
+        ],
+        "highlighted_prs": cfg.get("highlighted_prs") or [],
+        "repo_highlights": cfg.get("repo_highlights") or {},
+        "flagship_pillars": cfg.get("flagship_pillars") or [],
+        "public_projects": cfg.get("public_projects") or [],
+        "headline": cfg.get("headline") or "",
+        "name": cfg.get("name") or "",
+        "location": cfg.get("location") or "",
+        "website": cfg.get("website") or "",
+        "linkedin": cfg.get("linkedin") or "",
+        "flagship_definition": cfg.get("flagship_definition") or "",
+        "velocity_milestones": cfg.get("velocity_milestones") or [],
+        "ramp_start_date": cfg.get("ramp_start_date") or "",
+        "ramp_window_days": cfg.get("ramp_window_days") or 60,
+        "impact_tiers": sorted([f"{r}#{n}", t] for (r, n), t in impact_map.items()),
+    }
+    blob = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()
+
+
+def _write_state_atomic(state_path: pathlib.Path, signature: str) -> None:
+    _write_json_atomic(state_path, {"signature": signature})
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=pathlib.Path, default=CONFIG_PATH)
     parser.add_argument("--story-json", type=pathlib.Path, default=None)
     parser.add_argument("--today", default=None)
+    parser.add_argument("--sync-scores", type=pathlib.Path, default=None)
+    parser.add_argument("--state-file", type=pathlib.Path, default=None)
+    parser.add_argument("--write-state-file", type=pathlib.Path, default=None)
     args = parser.parse_args()
 
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
@@ -602,12 +724,35 @@ def main() -> None:
         updated_date = now.strftime("%Y-%m-%d")
 
     metrics = compute_metrics(filtered, cfg, now)
+    config_changed = False
+    if args.sync_scores and args.sync_scores.exists():
+        config_changed = sync_scores_into_config(cfg, args.sync_scores, allowed, metrics["prs_by_key"])
     impact_map = validate_impact_tiers(cfg, allowed, metrics["prs_by_key"])
     highlights = _validate_highlights(cfg, allowed, metrics["prs_by_key"], impact_map)
     highlighted_keys = {(h["pr"]["repo"].lower(), int(h["pr"]["number"])) for h in highlights}
     _validate_pillars(cfg, allowed, impact_map, highlighted_keys)
     repo_highlights = _validate_repo_highlights(cfg, allowed, metrics["prs_by_key"])
     flagship_count = len(impact_map)
+    if config_changed:
+        _write_json_atomic(args.config, cfg, indent=2)
+
+    sig = compute_data_signature(cfg, metrics, impact_map, flagship_count)
+    target_state = args.write_state_file or args.state_file
+    expected_outputs = (
+        README_PATH,
+        ASSETS_DIR / "impact-overview-dark.svg",
+        ASSETS_DIR / "impact-overview-light.svg",
+        ASSETS_DIR / "impact-story-dark.svg",
+        ASSETS_DIR / "impact-story-light.svg",
+    )
+    if args.state_file and args.state_file.exists() and all(p.exists() for p in expected_outputs):
+        try:
+            prev_sig = json.loads(args.state_file.read_text(encoding="utf-8")).get("signature")
+        except (OSError, json.JSONDecodeError):
+            prev_sig = None
+        if prev_sig == sig:
+            print("No profile data changes; skipping regeneration.")
+            return
 
     type_engine = SvgTypeEngine(FONT_ROOT)
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
@@ -621,6 +766,8 @@ def main() -> None:
         render_readme(cfg, metrics, highlights, repo_highlights, impact_map, flagship_count, updated_date),
         encoding="utf-8",
     )
+    if target_state is not None:
+        _write_state_atomic(target_state, sig)
     print(
         f"Generated Kuroform v0.4.0 profile: {metrics['total_merged']} merged PRs across "
         f"{metrics['total_repos']} repos ({fmt_k(metrics['combined_stars'])} stars, "

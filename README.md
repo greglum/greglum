@@ -5,7 +5,7 @@ Solution Architect and Engineering Team Lead supporting federal healthcare agenc
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/impact-overview-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/impact-overview-light.svg">
-  <img alt="Greg Lum open-source overview: 319 merged public upstream pull requests across 18 repositories, 225.4k combined stars, +55.9k lines shipped, and 31 flagship PRs." src="assets/impact-overview-light.svg" width="840">
+  <img alt="Greg Lum open-source overview: 319 merged public upstream pull requests across 18 repositories, 225.5k combined stars, +55.9k lines shipped, and 31 flagship PRs." src="assets/impact-overview-light.svg" width="840">
 </picture>
 
 <picture>
