@@ -1,7 +1,5 @@
 I came to software through data analysis. Today I lead engineering teams supporting federal healthcare agencies, and I still write code alongside the developers I mentor. We build tools for searching documents, checking results against their sources and reviewing AI drafts.
 
-Outside work, I built [Kuro Suite](https://greglum.com/kuro-suite). In the demo, you can ask what's blocking a project, inspect the records behind the answer and approve a proposed change. It runs on sample data.
-
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/profile-breadth-mobile-dark.svg">
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/profile-breadth-mobile-light.svg">
