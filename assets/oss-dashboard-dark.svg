@@ -1,123 +1,132 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="456" viewBox="0 0 840 456" role="img" aria-labelledby="dash-title dash-desc">
-  <title id="dash-title">Greg Lum Open-Source Contribution Dashboard</title>
-  <desc id="dash-desc">319 merged public upstream pull requests across 18 repositories (225.4k combined stars). Updated 2026-12-19 UTC.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="476" viewBox="0 0 840 476" role="img" aria-labelledby="dash-title dash-desc">
+  <title id="dash-title">Greg Lum open-source work</title>
+  <desc id="dash-desc">319 merged public upstream pull requests across 18 repositories (225.4k combined stars). 7 core and 19 high value. Updated 2026-12-19 UTC.</desc>
   <defs>
-    <clipPath id="mix-bar-clip"><rect x="498" y="194" width="324" height="12" rx="4"/></clipPath>
+    <clipPath id="rbar-0"><rect x="202" y="247" width="152.0" height="8" rx="2"/></clipPath>
+    <clipPath id="rbar-1"><rect x="202" y="279" width="47.6" height="8" rx="2"/></clipPath>
+    <clipPath id="rbar-2"><rect x="202" y="311" width="41.4" height="8" rx="2"/></clipPath>
+    <clipPath id="rbar-3"><rect x="202" y="343" width="21.7" height="8" rx="2"/></clipPath>
+    <clipPath id="rbar-4"><rect x="202" y="375" width="20.7" height="8" rx="2"/></clipPath>
   </defs>
-  <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
-  </style>
-  <text x="2" y="18" class="mono" font-size="11" font-weight="600" letter-spacing="0.08em" fill="#aac1bc">OPEN-SOURCE CONTRIBUTION DASHBOARD</text>
-  <text x="838" y="18" text-anchor="end" class="mono" font-size="11" fill="#aac1bc">Public merged upstream PRs · Updated 2026-12-19 UTC</text>
-  <rect x="0.5" y="32.5" width="197" height="95" rx="8" fill="#112327" stroke="#37545a" stroke-width="1"/>
-  <rect x="16" y="46" width="24" height="3" rx="1.5" fill="#80cebc"/>
-  <text x="16" y="66" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.05em" fill="#aac1bc">MERGED UPSTREAM PRS</text>
-  <text x="16" y="98" class="mono" font-size="25" font-weight="700" fill="#eaf5f1">319</text>
-  <text x="16" y="116" class="sans" font-size="11" fill="#aac1bc">Merged outside own repos</text>
-  <rect x="214.5" y="32.5" width="197" height="95" rx="8" fill="#112327" stroke="#37545a" stroke-width="1"/>
-  <rect x="230" y="46" width="24" height="3" rx="1.5" fill="#9fc4e0"/>
-  <text x="230" y="66" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.05em" fill="#aac1bc">UPSTREAM REPOS</text>
-  <text x="230" y="98" class="mono" font-size="25" font-weight="700" fill="#eaf5f1">18</text>
-  <text x="230" y="116" class="sans" font-size="11" fill="#aac1bc">Python, TS, Swift, Java</text>
-  <rect x="428.5" y="32.5" width="197" height="95" rx="8" fill="#112327" stroke="#37545a" stroke-width="1"/>
-  <rect x="444" y="46" width="24" height="3" rx="1.5" fill="#F4C35A"/>
-  <text x="444" y="66" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.05em" fill="#aac1bc">ECOSYSTEM REACH</text>
-  <text x="444" y="98" class="mono" font-size="25" font-weight="700" fill="#eaf5f1">225.4k ★</text>
-  <text x="444" y="116" class="sans" font-size="11" fill="#aac1bc">Distinct upstream stars</text>
-  <rect x="642.5" y="32.5" width="197" height="95" rx="8" fill="#112327" stroke="#37545a" stroke-width="1"/>
-  <rect x="658" y="46" width="24" height="3" rx="1.5" fill="#80cebc"/>
-  <text x="658" y="66" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.05em" fill="#aac1bc">LAST 30 DAYS</text>
-  <text x="658" y="98" class="mono" font-size="25" font-weight="700" fill="#eaf5f1">315</text>
-  <text x="658" y="116" class="sans" font-size="11" fill="#aac1bc">Active since Sep 2026</text>
-  <rect x="0.5" y="144.5" width="463" height="275" rx="8" fill="#112327" stroke="#37545a" stroke-width="1"/>
-  <text x="18" y="168" class="mono" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#aac1bc">TOP UPSTREAM REPOSITORIES</text>
-  <text x="446" y="168" text-anchor="end" class="mono" font-size="11" fill="#aac1bc">Merged PRs</text>
-  <line x1="18" y1="179.5" x2="446" y2="179.5" stroke="#233c42" stroke-width="1"/>
-  <text x="18" y="204" class="sans" font-size="12.5" font-weight="600" fill="#eaf5f1">lancedb/lancedb</text>
-  <text x="396" y="204" text-anchor="end" class="mono" font-size="11" fill="#aac1bc">12.1k ★</text>
-  <text x="446" y="204" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#eaf5f1">147</text>
-  <rect x="18" y="212" width="428" height="7" rx="3.5" fill="#091518"/>
-  <rect x="18" y="212" width="428" height="7" rx="3.5" fill="#80cebc"/>
-  <text x="18" y="241" class="sans" font-size="12.5" font-weight="600" fill="#eaf5f1">unitycatalog/unitycatalog</text>
-  <text x="396" y="241" text-anchor="end" class="mono" font-size="11" fill="#aac1bc">4.0k ★</text>
-  <text x="446" y="241" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#eaf5f1">46</text>
-  <rect x="18" y="249" width="428" height="7" rx="3.5" fill="#091518"/>
-  <rect x="18" y="249" width="134" height="7" rx="3.5" fill="#80cebc"/>
-  <text x="18" y="278" class="sans" font-size="12.5" font-weight="600" fill="#eaf5f1">pingdotgg/t3code</text>
-  <text x="396" y="278" text-anchor="end" class="mono" font-size="11" fill="#aac1bc">104.9k ★</text>
-  <text x="446" y="278" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#eaf5f1">40</text>
-  <rect x="18" y="286" width="428" height="7" rx="3.5" fill="#091518"/>
-  <rect x="18" y="286" width="116" height="7" rx="3.5" fill="#80cebc"/>
-  <text x="18" y="315" class="sans" font-size="12.5" font-weight="600" fill="#eaf5f1">wesbos/snatch-cam</text>
-  <text x="396" y="315" text-anchor="end" class="mono" font-size="11" fill="#aac1bc">73 ★</text>
-  <text x="446" y="315" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#eaf5f1">21</text>
-  <rect x="18" y="323" width="428" height="7" rx="3.5" fill="#091518"/>
-  <rect x="18" y="323" width="61" height="7" rx="3.5" fill="#80cebc"/>
-  <text x="18" y="352" class="sans" font-size="12.5" font-weight="600" fill="#eaf5f1">lance-format/lance</text>
-  <text x="396" y="352" text-anchor="end" class="mono" font-size="11" fill="#aac1bc">7.5k ★</text>
-  <text x="446" y="352" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#eaf5f1">20</text>
-  <rect x="18" y="360" width="428" height="7" rx="3.5" fill="#091518"/>
-  <rect x="18" y="360" width="58" height="7" rx="3.5" fill="#80cebc"/>
-  <text x="18" y="389" class="sans" font-size="12.5" font-weight="600" fill="#eaf5f1">heyadam/tango</text>
-  <text x="396" y="389" text-anchor="end" class="mono" font-size="11" fill="#aac1bc">375 ★</text>
-  <text x="446" y="389" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#eaf5f1">14</text>
-  <rect x="18" y="397" width="428" height="7" rx="3.5" fill="#091518"/>
-  <rect x="18" y="397" width="41" height="7" rx="3.5" fill="#80cebc"/>
-  <rect x="480.5" y="144.5" width="359" height="275" rx="8" fill="#112327" stroke="#37545a" stroke-width="1"/>
-  <text x="498" y="168" class="mono" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#aac1bc">CONTRIBUTION MIX</text>
-  <text x="822" y="168" text-anchor="end" class="mono" font-size="11" fill="#aac1bc">By PR type</text>
-  <line x1="498" y1="179.5" x2="822" y2="179.5" stroke="#233c42" stroke-width="1"/>
-  <g clip-path="url(#mix-bar-clip)">
-    <rect x="498" y="194" width="324" height="12" fill="#091518"/>
-    <rect x="498.0" y="194" width="152.4" height="12" fill="#80cebc"/>
-    <rect x="648.9" y="194" width="1.5" height="12" fill="#112327"/>
-    <rect x="650.4" y="194" width="75.2" height="12" fill="#9fc4e0"/>
-    <rect x="724.1" y="194" width="1.5" height="12" fill="#112327"/>
-    <rect x="725.6" y="194" width="55.9" height="12" fill="#F4C35A"/>
-    <rect x="780.0" y="194" width="1.5" height="12" fill="#112327"/>
-    <rect x="781.5" y="194" width="25.4" height="12" fill="#e3a06c"/>
-    <rect x="805.4" y="194" width="1.5" height="12" fill="#112327"/>
-    <rect x="806.9" y="194" width="15.1" height="12" fill="#75958f"/>
+  <style>.sans{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;}.mono{font-family:ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;}</style>
+  <rect x="0.5" y="0.5" width="839" height="475" rx="20" fill="#131b20" stroke="#2a3a43" stroke-width="1"/>
+  <line x1="36" y1="34.5" x2="396" y2="34.5" stroke="#24323b" stroke-width="1"/>
+  <rect x="36" y="33" width="28" height="3" rx="1.5" fill="#6cd6cc"/>
+  <g aria-hidden="true">
+    <path d="M392 -12 C186 -12 42 136 42 347 C42 562 190 712 396 712 C604 712 746 571 746 353 C746 138 599 -12 392 -12 Z M394 72 C547 72 648 183 648 353 C648 520 547 630 394 630 C243 630 140 516 140 347 C140 181 241 72 394 72 Z" transform="translate(36.00,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M57 -191 V496 H140 L145 406 C194 471 263 506 347 506 C491 506 587 400 587 246 C587 93 491 -10 346 -10 C263 -10 193 23 145 85 V-191 Z M324 68 C429 68 497 138 497 246 C497 355 429 428 324 428 C217 428 145 352 145 246 C145 144 217 68 324 68 Z" transform="translate(62.32,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M294 -10 C139 -10 38 94 38 246 C38 397 140 506 288 506 C439 506 535 402 535 252 L527 218 H129 C140 126 205 65 301 65 C369 65 423 87 464 124 L511 67 C458 19 386 -10 294 -10 Z M129 286 H451 C440 375 384 433 288 433 C199 433 141 375 129 286 Z" transform="translate(83.60,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M57 0 V496 H140 L145 406 C183 468 253 506 331 506 C459 506 546 430 546 293 V0 H458 V284 C458 375 410 428 322 428 C224 428 145 354 145 262 V0 Z" transform="translate(103.15,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M42 321 V394 H361 V321 Z" transform="translate(123.79,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M251 -10 C165 -10 80 18 26 63 L66 127 C127 84 189 64 252 64 C328 64 377 91 377 138 C377 183 334 201 238 224 C107 253 51 289 51 367 C51 448 128 506 242 506 C316 506 391 481 446 442 L411 379 C356 414 296 432 237 432 C173 432 133 410 133 370 C133 333 167 315 268 292 C400 260 461 225 461 144 C461 52 377 -10 251 -10 Z" transform="translate(137.49,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M300 -10 C146 -10 38 98 38 247 C38 396 146 506 300 506 C454 506 564 397 564 247 C564 98 455 -10 300 -10 Z M300 68 C406 68 473 142 473 247 C473 352 406 428 300 428 C196 428 129 352 129 247 C129 142 196 68 300 68 Z" transform="translate(154.42,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M276 -10 C148 -10 61 65 61 204 V496 H149 V213 C149 122 198 68 286 68 C383 68 462 142 462 234 V496 H550 V0 H467 L462 90 C424 28 354 -10 276 -10 Z" transform="translate(174.89,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M57 0 V496 H140 L145 393 C186 464 243 506 315 506 C337 506 357 503 377 496 L361 416 C341 421 325 424 306 424 C212 424 145 347 145 236 V0 Z" transform="translate(195.53,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M293 -10 C140 -10 39 97 39 246 C39 396 144 506 297 506 C377 506 449 476 495 434 L440 366 C402 409 352 428 298 428 C193 428 129 356 129 247 C129 137 193 68 297 68 C357 68 407 91 445 121 L499 64 C444 21 378 -10 293 -10 Z" transform="translate(207.97,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M294 -10 C139 -10 38 94 38 246 C38 397 140 506 288 506 C439 506 535 402 535 252 L527 218 H129 C140 126 205 65 301 65 C369 65 423 87 464 124 L511 67 C458 19 386 -10 294 -10 Z M129 286 H451 C440 375 384 433 288 433 C199 433 141 375 129 286 Z" transform="translate(226.43,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M172 0 L15 496 H109 L221 105 L350 496 H443 L574 105 L687 496 H779 L622 0 H523 L397 379 L269 0 Z" transform="translate(255.33,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M300 -10 C146 -10 38 98 38 247 C38 396 146 506 300 506 C454 506 564 397 564 247 C564 98 455 -10 300 -10 Z M300 68 C406 68 473 142 473 247 C473 352 406 428 300 428 C196 428 129 352 129 247 C129 142 196 68 300 68 Z" transform="translate(281.85,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M57 0 V496 H140 L145 393 C186 464 243 506 315 506 C337 506 357 503 377 496 L361 416 C341 421 325 424 306 424 C212 424 145 347 145 236 V0 Z" transform="translate(302.32,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M57 0 V690 H145 V272 L402 496 H516 L301 305 L530 0 H425 L240 250 L145 167 V0 Z" transform="translate(314.83,78.00) scale(0.03400,-0.03400)" fill="#e5eef2" fill-rule="evenodd"/>
   </g>
-  <rect x="498" y="220" width="8" height="8" rx="2" fill="#80cebc"/>
-  <text x="512" y="228" class="sans" font-size="11.5" fill="#eaf5f1">Bug Fixes</text>
-  <text x="652" y="228" text-anchor="end" class="mono" font-size="10.5" fill="#aac1bc">150 (47%)</text>
-  <rect x="668" y="220" width="8" height="8" rx="2" fill="#9fc4e0"/>
-  <text x="682" y="228" class="sans" font-size="11.5" fill="#eaf5f1">Maintenance</text>
-  <text x="822" y="228" text-anchor="end" class="mono" font-size="10.5" fill="#aac1bc">74 (23%)</text>
-  <rect x="498" y="240" width="8" height="8" rx="2" fill="#F4C35A"/>
-  <text x="512" y="248" class="sans" font-size="11.5" fill="#eaf5f1">Performance</text>
-  <text x="652" y="248" text-anchor="end" class="mono" font-size="10.5" fill="#aac1bc">55 (17%)</text>
-  <rect x="668" y="240" width="8" height="8" rx="2" fill="#e3a06c"/>
-  <text x="682" y="248" class="sans" font-size="11.5" fill="#eaf5f1">Features</text>
-  <text x="822" y="248" text-anchor="end" class="mono" font-size="10.5" fill="#aac1bc">25 (8%)</text>
-  <rect x="498" y="260" width="8" height="8" rx="2" fill="#75958f"/>
-  <text x="512" y="268" class="sans" font-size="11.5" fill="#eaf5f1">Tests &amp; Docs</text>
-  <text x="652" y="268" text-anchor="end" class="mono" font-size="10.5" fill="#aac1bc">15 (5%)</text>
-  <line x1="498" y1="286.5" x2="822" y2="286.5" stroke="#233c42" stroke-width="1"/>
-  <text x="498" y="306" class="mono" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#aac1bc">TOP TECHNICAL AREAS</text>
-  <text x="822" y="306" text-anchor="end" class="mono" font-size="11" fill="#aac1bc">Merged PRs</text>
-  <text x="498" y="328" class="sans" font-size="11.5" fill="#eaf5f1">Python</text>
-  <rect x="590" y="321" width="184" height="7" rx="3.5" fill="#091518"/>
-  <rect x="590" y="321" width="184" height="7" rx="3.5" fill="#9fc4e0"/>
-  <text x="822" y="328" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#eaf5f1">115</text>
-  <text x="498" y="347" class="sans" font-size="11.5" fill="#eaf5f1">Node / TS</text>
-  <rect x="590" y="340" width="184" height="7" rx="3.5" fill="#091518"/>
-  <rect x="590" y="340" width="130" height="7" rx="3.5" fill="#9fc4e0"/>
-  <text x="822" y="347" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#eaf5f1">81</text>
-  <text x="498" y="366" class="sans" font-size="11.5" fill="#eaf5f1">Apple apps</text>
-  <rect x="590" y="359" width="184" height="7" rx="3.5" fill="#091518"/>
-  <rect x="590" y="359" width="56" height="7" rx="3.5" fill="#9fc4e0"/>
-  <text x="822" y="366" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#eaf5f1">35</text>
-  <text x="498" y="385" class="sans" font-size="11.5" fill="#eaf5f1">Java</text>
-  <rect x="590" y="378" width="184" height="7" rx="3.5" fill="#091518"/>
-  <rect x="590" y="378" width="53" height="7" rx="3.5" fill="#9fc4e0"/>
-  <text x="822" y="385" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#eaf5f1">33</text>
-  <text x="498" y="404" class="sans" font-size="11.5" fill="#eaf5f1">Rust</text>
-  <rect x="590" y="397" width="184" height="7" rx="3.5" fill="#091518"/>
-  <rect x="590" y="397" width="38" height="7" rx="3.5" fill="#9fc4e0"/>
-  <text x="822" y="404" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#eaf5f1">24</text>
-  <text x="2" y="444" class="mono" font-size="10.5" fill="#aac1bc">Public merged upstream PRs only · greglum.com</text>
-  <text x="838" y="444" text-anchor="end" class="mono" font-size="10.5" fill="#aac1bc">github.com/greglum</text>
+  <text x="36" y="102" class="sans" font-size="12.5" fill="#a8bac4">Sep to Dec 2026 · Public merged PRs</text>
+  <g aria-hidden="true">
+    <path d="M292 -12 C191 -12 99 22 32 91 L86 155 C144 102 213 71 292 71 C400 71 465 123 465 201 C465 278 401 324 282 324 H217 V400 H279 C380 400 444 442 444 518 C444 587 387 630 293 630 C218 630 157 602 99 553 L46 618 C116 677 198 712 298 712 C444 712 539 638 539 527 C539 447 499 394 427 367 C513 341 562 283 562 200 C562 75 459 -12 292 -12 Z" transform="translate(36.00,162.00) scale(0.04800,-0.04800)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M156 0 V589 L37 541 L8 616 L184 700 H250 V0 Z" transform="translate(64.75,162.00) scale(0.04800,-0.04800)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M286 -12 C200 -12 129 13 77 64 L123 134 C173 91 222 71 287 71 C400 71 468 157 488 303 C433 243 371 217 294 217 C148 217 43 309 43 458 C43 609 153 712 304 712 C485 712 583 577 583 371 C583 137 474 -12 286 -12 Z M300 298 C396 298 473 365 473 461 C473 560 403 630 302 630 C205 630 138 561 138 465 C138 365 204 298 300 298 Z" transform="translate(85.06,162.00) scale(0.04800,-0.04800)" fill="#e5eef2" fill-rule="evenodd"/>
+  </g>
+  <text x="36.0" y="183" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.06em" fill="#a8bac4">MERGED</text>
+  <g aria-hidden="true">
+    <path d="M156 0 V589 L37 541 L8 616 L184 700 H250 V0 Z" transform="translate(173.90,162.00) scale(0.04800,-0.04800)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M319 -12 C153 -12 42 70 42 199 C42 280 91 341 168 373 C103 405 67 457 67 526 C67 637 164 712 319 712 C474 712 571 637 571 526 C571 457 535 405 470 373 C547 341 597 280 597 199 C597 70 485 -12 319 -12 Z M319 70 C430 70 501 123 501 200 C501 277 430 328 319 328 C207 328 138 277 138 200 C138 123 207 70 319 70 Z M319 410 C413 410 476 456 476 523 C476 587 415 630 319 630 C223 630 162 587 162 523 C162 456 225 410 319 410 Z" transform="translate(194.21,162.00) scale(0.04800,-0.04800)" fill="#e5eef2" fill-rule="evenodd"/>
+  </g>
+  <text x="173.9" y="183" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.06em" fill="#a8bac4">REPOS</text>
+  <g aria-hidden="true">
+    <path d="M43 0 V69 L322 330 C418 421 462 474 462 532 C462 593 409 630 322 630 C237 630 171 598 107 538 L53 598 C122 671 216 712 326 712 C470 712 558 641 558 533 C558 449 513 378 396 270 L192 80 H569 L553 0 Z" transform="translate(283.58,162.00) scale(0.04800,-0.04800)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M43 0 V69 L322 330 C418 421 462 474 462 532 C462 593 409 630 322 630 C237 630 171 598 107 538 L53 598 C122 671 216 712 326 712 C470 712 558 641 558 533 C558 449 513 378 396 270 L192 80 H569 L553 0 Z" transform="translate(312.58,162.00) scale(0.04800,-0.04800)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M292 -12 C186 -12 97 24 31 88 L84 152 C145 97 212 71 292 71 C402 71 467 127 467 213 C467 298 403 352 296 352 C224 352 162 331 111 303 L58 341 L90 700 H534 L519 619 H166 L148 403 C193 422 242 433 303 433 C462 433 563 346 563 214 C563 81 458 -12 292 -12 Z" transform="translate(341.57,162.00) scale(0.04800,-0.04800)" fill="#e5eef2" fill-rule="evenodd"/>
+    <path d="M57 0 V690 H145 V272 L402 496 H516 L301 305 L530 0 H425 L240 250 L145 167 V0 Z" transform="translate(370.32,162.00) scale(0.04800,-0.04800)" fill="#e5eef2" fill-rule="evenodd"/>
+  </g>
+  <text x="283.6" y="183" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.06em" fill="#a8bac4">REPO STARS</text>
+  <line x1="36" y1="206.5" x2="396" y2="206.5" stroke="#24323b" stroke-width="1"/>
+  <text x="36" y="230" class="sans" font-size="12" font-weight="600" fill="#a8bac4">Impact by repo</text>
+  <rect x="239" y="222.5" width="7" height="7" rx="2" fill="#f5c451"/>
+  <text x="250" y="230" class="sans" font-size="10.5" fill="#a8bac4">Core</text>
+  <rect x="285" y="222.5" width="7" height="7" rx="2" fill="#98cdf5"/>
+  <text x="296" y="230" class="sans" font-size="10.5" fill="#a8bac4">High value</text>
+  <rect x="357" y="222.5" width="7" height="7" rx="2" fill="#6a7f8c"/>
+  <text x="368" y="230" class="sans" font-size="10.5" fill="#a8bac4">Other</text>
+  <text x="36" y="254" class="sans" font-size="12" font-weight="500" fill="#e5eef2">lancedb/lancedb</text>
+  <rect x="202" y="247" width="152" height="8" rx="2" fill="#0e1519"/>
+  <g clip-path="url(#rbar-0)">
+    <rect x="202.00" y="247" width="2.07" height="8" fill="#f5c451"/>
+    <rect x="204.07" y="247" width="8.27" height="8" fill="#98cdf5"/>
+    <rect x="211.59" y="247" width="0.75" height="8" fill="#131b20"/>
+    <rect x="212.34" y="247" width="141.66" height="8" fill="#6a7f8c"/>
+  </g>
+  <text x="396" y="254" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#e5eef2">147</text>
+  <text x="36" y="286" class="sans" font-size="12" font-weight="500" fill="#e5eef2">unitycatalog/unitycatalog</text>
+  <rect x="202" y="279" width="152" height="8" rx="2" fill="#0e1519"/>
+  <g clip-path="url(#rbar-1)">
+    <rect x="202.00" y="279" width="1.50" height="8" fill="#f5c451"/>
+    <rect x="203.50" y="279" width="7.24" height="8" fill="#98cdf5"/>
+    <rect x="210.74" y="279" width="38.83" height="8" fill="#6a7f8c"/>
+  </g>
+  <text x="396" y="286" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#e5eef2">46</text>
+  <text x="36" y="318" class="sans" font-size="12" font-weight="500" fill="#e5eef2">pingdotgg/t3code</text>
+  <rect x="202" y="311" width="152" height="8" rx="2" fill="#0e1519"/>
+  <g clip-path="url(#rbar-2)">
+    <rect x="202.00" y="311" width="2.07" height="8" fill="#f5c451"/>
+    <rect x="204.07" y="311" width="2.07" height="8" fill="#98cdf5"/>
+    <rect x="206.14" y="311" width="37.22" height="8" fill="#6a7f8c"/>
+  </g>
+  <text x="396" y="318" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#e5eef2">40</text>
+  <text x="36" y="350" class="sans" font-size="12" font-weight="500" fill="#e5eef2">wesbos/snatch-cam</text>
+  <rect x="202" y="343" width="152" height="8" rx="2" fill="#0e1519"/>
+  <g clip-path="url(#rbar-3)">
+    <rect x="202.00" y="343" width="21.71" height="8" fill="#6a7f8c"/>
+  </g>
+  <text x="396" y="350" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#e5eef2">21</text>
+  <text x="36" y="382" class="sans" font-size="12" font-weight="500" fill="#e5eef2">lance-format/lance</text>
+  <rect x="202" y="375" width="152" height="8" rx="2" fill="#0e1519"/>
+  <g clip-path="url(#rbar-4)">
+    <rect x="202.00" y="375" width="1.50" height="8" fill="#f5c451"/>
+    <rect x="203.50" y="375" width="1.50" height="8" fill="#98cdf5"/>
+    <rect x="205.00" y="375" width="17.68" height="8" fill="#6a7f8c"/>
+  </g>
+  <text x="396" y="382" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#e5eef2">20</text>
+  <text x="36" y="414" class="sans" font-size="11.5" fill="#a8bac4">+13 more repos · 315 merged in last 30 days</text>
+  <rect x="428.5" y="32.5" width="375" height="390" rx="12" fill="#1c272e" stroke="#3c4f5a" stroke-width="1"/>
+  <text x="448" y="60" class="sans" font-size="12" font-weight="600" fill="#a8bac4">Highlights</text>
+  <text x="784" y="60" text-anchor="end" class="mono" font-size="11.5" fill="#e5eef2">7 core · 19 high value</text>
+  <line x1="448" y1="74.5" x2="784" y2="74.5" stroke="#24323b" stroke-width="1"/>
+  <rect x="448" y="86.0" width="46" height="20" rx="10" fill="#3a3d33"/>
+  <text x="471.0" y="99.5" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#f5c451">Core</text>
+  <text x="504" y="100.0" class="sans" font-size="12.5" font-weight="600" fill="#e5eef2">Credential key rotation</text>
+  <text x="504" y="120.0" class="mono" font-size="10.5" fill="#a8bac4">unitycatalog/unitycatalog #2628 · Dec 18</text>
+  <line x1="448" y1="134.5" x2="784" y2="134.5" stroke="#24323b" stroke-width="1"/>
+  <rect x="448" y="146.0" width="46" height="20" rx="10" fill="#3a3d33"/>
+  <text x="471.0" y="159.5" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#f5c451">Core</text>
+  <text x="504" y="160.0" class="sans" font-size="12.5" font-weight="600" fill="#e5eef2">Batched BM25 FTS stats</text>
+  <text x="504" y="180.0" class="mono" font-size="10.5" fill="#a8bac4">lance-format/lance #12939 · Dec 17</text>
+  <line x1="448" y1="194.5" x2="784" y2="194.5" stroke="#24323b" stroke-width="1"/>
+  <rect x="448" y="206.0" width="46" height="20" rx="10" fill="#3a3d33"/>
+  <text x="471.0" y="219.5" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#f5c451">Core</text>
+  <text x="504" y="220.0" class="sans" font-size="12.5" font-weight="600" fill="#e5eef2">AsyncConnection lifecycle</text>
+  <text x="504" y="240.0" class="mono" font-size="10.5" fill="#a8bac4">lancedb/lancedb #5865 · Dec 16</text>
+  <line x1="448" y1="254.5" x2="784" y2="254.5" stroke="#24323b" stroke-width="1"/>
+  <rect x="448" y="266.0" width="46" height="20" rx="10" fill="#3a3d33"/>
+  <text x="471.0" y="279.5" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#f5c451">Core</text>
+  <text x="504" y="280.0" class="sans" font-size="12.5" font-weight="600" fill="#e5eef2">Node.js table writeParams</text>
+  <text x="504" y="300.0" class="mono" font-size="10.5" fill="#a8bac4">lancedb/lancedb #5868 · Dec 16</text>
+  <line x1="448" y1="314.5" x2="784" y2="314.5" stroke="#24323b" stroke-width="1"/>
+  <rect x="448" y="326.0" width="46" height="20" rx="10" fill="#3a3d33"/>
+  <text x="471.0" y="339.5" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#f5c451">Core</text>
+  <text x="504" y="340.0" class="sans" font-size="12.5" font-weight="600" fill="#e5eef2">Streaming linked-thread deltas</text>
+  <text x="504" y="360.0" class="mono" font-size="10.5" fill="#a8bac4">pingdotgg/t3code #56325 · Dec 15</text>
+  <line x1="448" y1="374.5" x2="784" y2="374.5" stroke="#24323b" stroke-width="1"/>
+  <text x="448" y="402" class="sans" font-size="11" fill="#a8bac4">Full PR links below · public merges only</text>
+  <path d="M42 442.5 L47.5 448 L42 453.5 L36.5 448 Z" fill="#6cd6cc"/>
+  <text x="55" y="452" class="sans" font-size="11.5" font-weight="500" fill="#a8bac4">greglum.com</text>
+  <text x="804" y="452" text-anchor="end" class="mono" font-size="11" fill="#a8bac4">Updated 2026-12-19 UTC</text>
 </svg>

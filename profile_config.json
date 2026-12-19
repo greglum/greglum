@@ -4,7 +4,7 @@
   "location": "Seattle, WA",
   "website": "https://greglum.com",
   "linkedin": "https://www.linkedin.com/in/gregorylum",
-  "headline": "Solution Architect and Engineering Team Lead in Seattle, WA. I lead data and software teams supporting federal healthcare agencies through Deloitte, build local-first AI tools in the Kuro Suite, and contribute to open-source data, storage, and developer tooling.",
+  "headline": "Solution Architect and Engineering Team Lead supporting federal healthcare agencies through Deloitte. Outside work I build local-first AI tools in the Kuro Suite and contribute to open-source data, storage, and developer tooling.",
   "allowed_repos": [
     "lancedb/lancedb",
     "unitycatalog/unitycatalog",
@@ -64,48 +64,56 @@
       "repo": "unitycatalog/unitycatalog",
       "number": 2628,
       "tier": "Core",
+      "card_title": "Credential key rotation",
       "summary": "Added previous-key rotation for server credential encryption keys."
     },
     {
       "repo": "lance-format/lance",
       "number": 12939,
       "tier": "Core",
+      "card_title": "Batched BM25 FTS stats",
       "summary": "Batched BM25 full-text search statistics across unfolded compound leaves."
     },
     {
       "repo": "lancedb/lancedb",
       "number": 5865,
       "tier": "Core",
+      "card_title": "AsyncConnection lifecycle",
       "summary": "Added reset_background_loop and async context manager lifecycle support for Python AsyncConnection."
     },
     {
       "repo": "lancedb/lancedb",
       "number": 5868,
       "tier": "Core",
+      "card_title": "Node.js table writeParams",
       "summary": "Exposed writeParams and readParams on Node.js table creation and open paths."
     },
     {
       "repo": "pingdotgg/t3code",
       "number": 56325,
       "tier": "Core",
+      "card_title": "Streaming linked-thread deltas",
       "summary": "Streamed linked-thread updates as incremental text deltas across server and client runtimes."
     },
     {
       "repo": "pingdotgg/t3code",
       "number": 54670,
       "tier": "Core",
+      "card_title": "Unread steers across restarts",
       "summary": "Carried unread steering messages across Codex session restarts."
     },
     {
       "repo": "JanMarvin/openxlsx2",
       "number": 1750,
       "tier": "Core",
+      "card_title": "Workbook unfreeze_pane API",
       "summary": "Added wb_unfreeze_pane() and wbWorkbook$unfreeze_pane() workbook APIs."
     },
     {
       "repo": "lancedb/lancedb",
       "number": 5855,
       "tier": "High value",
+      "card_title": "Java ArrowIpc result reader",
       "summary": "Added an ArrowIpc reader utility for Java query result bytes."
     }
   ],
@@ -141,5 +149,33 @@
       "description": "Component usage rules for React design systems."
     }
   ],
-  "latest_count": 8
+  "latest_count": 6,
+  "impact_tiers": {
+    "JanMarvin/openxlsx2#1750": "Core",
+    "JanMarvin/openxlsx2#1757": "High value",
+    "lance-format/lance#12823": "High value",
+    "lance-format/lance#12939": "Core",
+    "lancedb/lancedb#5855": "High value",
+    "lancedb/lancedb#5864": "High value",
+    "lancedb/lancedb#5865": "Core",
+    "lancedb/lancedb#5868": "Core",
+    "lancedb/lancedb#5873": "High value",
+    "lancedb/lancedb#6162": "High value",
+    "lancedb/lancedb#6168": "High value",
+    "lancedb/lancedb#6170": "High value",
+    "lancedb/lancedb#6197": "High value",
+    "lancedb/lancedb#6208": "High value",
+    "pingdotgg/t3code#54670": "Core",
+    "pingdotgg/t3code#56151": "High value",
+    "pingdotgg/t3code#56182": "High value",
+    "pingdotgg/t3code#56325": "Core",
+    "unitycatalog/unitycatalog#2391": "High value",
+    "unitycatalog/unitycatalog#2524": "High value",
+    "unitycatalog/unitycatalog#2525": "High value",
+    "unitycatalog/unitycatalog#2549": "High value",
+    "unitycatalog/unitycatalog#2552": "High value",
+    "unitycatalog/unitycatalog#2585": "High value",
+    "unitycatalog/unitycatalog#2607": "High value",
+    "unitycatalog/unitycatalog#2628": "Core"
+  }
 }
