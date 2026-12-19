@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="456" viewBox="0 0 840 456" role="img" aria-labelledby="dash-title dash-desc">
+  <title id="dash-title">Greg Lum Open-Source Contribution Dashboard</title>
+  <desc id="dash-desc">319 merged public upstream pull requests across 18 repositories (225.4k combined stars). Updated 2026-12-19 UTC.</desc>
+  <defs>
+    <clipPath id="mix-bar-clip"><rect x="498" y="194" width="324" height="12" rx="4"/></clipPath>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
+  <text x="2" y="18" class="mono" font-size="11" font-weight="600" letter-spacing="0.08em" fill="#435e55">OPEN-SOURCE CONTRIBUTION DASHBOARD</text>
+  <text x="838" y="18" text-anchor="end" class="mono" font-size="11" fill="#435e55">Public merged upstream PRs · Updated 2026-12-19 UTC</text>
+  <rect x="0.5" y="32.5" width="197" height="95" rx="8" fill="#fbfdfc" stroke="#bdcdc7" stroke-width="1"/>
+  <rect x="16" y="46" width="24" height="3" rx="1.5" fill="#176359"/>
+  <text x="16" y="66" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.05em" fill="#435e55">MERGED UPSTREAM PRS</text>
+  <text x="16" y="98" class="mono" font-size="25" font-weight="700" fill="#112923">319</text>
+  <text x="16" y="116" class="sans" font-size="11" fill="#435e55">Merged outside own repos</text>
+  <rect x="214.5" y="32.5" width="197" height="95" rx="8" fill="#fbfdfc" stroke="#bdcdc7" stroke-width="1"/>
+  <rect x="230" y="46" width="24" height="3" rx="1.5" fill="#285779"/>
+  <text x="230" y="66" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.05em" fill="#435e55">UPSTREAM REPOS</text>
+  <text x="230" y="98" class="mono" font-size="25" font-weight="700" fill="#112923">18</text>
+  <text x="230" y="116" class="sans" font-size="11" fill="#435e55">Python, TS, Swift, Java</text>
+  <rect x="428.5" y="32.5" width="197" height="95" rx="8" fill="#fbfdfc" stroke="#bdcdc7" stroke-width="1"/>
+  <rect x="444" y="46" width="24" height="3" rx="1.5" fill="#904311"/>
+  <text x="444" y="66" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.05em" fill="#435e55">ECOSYSTEM REACH</text>
+  <text x="444" y="98" class="mono" font-size="25" font-weight="700" fill="#112923">225.4k ★</text>
+  <text x="444" y="116" class="sans" font-size="11" fill="#435e55">Distinct upstream stars</text>
+  <rect x="642.5" y="32.5" width="197" height="95" rx="8" fill="#fbfdfc" stroke="#bdcdc7" stroke-width="1"/>
+  <rect x="658" y="46" width="24" height="3" rx="1.5" fill="#176359"/>
+  <text x="658" y="66" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.05em" fill="#435e55">LAST 30 DAYS</text>
+  <text x="658" y="98" class="mono" font-size="25" font-weight="700" fill="#112923">315</text>
+  <text x="658" y="116" class="sans" font-size="11" fill="#435e55">Active since Sep 2026</text>
+  <rect x="0.5" y="144.5" width="463" height="275" rx="8" fill="#fbfdfc" stroke="#bdcdc7" stroke-width="1"/>
+  <text x="18" y="168" class="mono" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#435e55">TOP UPSTREAM REPOSITORIES</text>
+  <text x="446" y="168" text-anchor="end" class="mono" font-size="11" fill="#435e55">Merged PRs</text>
+  <line x1="18" y1="179.5" x2="446" y2="179.5" stroke="#d8e4e0" stroke-width="1"/>
+  <text x="18" y="204" class="sans" font-size="12.5" font-weight="600" fill="#112923">lancedb/lancedb</text>
+  <text x="396" y="204" text-anchor="end" class="mono" font-size="11" fill="#435e55">12.1k ★</text>
+  <text x="446" y="204" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#112923">147</text>
+  <rect x="18" y="212" width="428" height="7" rx="3.5" fill="#e6efec"/>
+  <rect x="18" y="212" width="428" height="7" rx="3.5" fill="#176359"/>
+  <text x="18" y="241" class="sans" font-size="12.5" font-weight="600" fill="#112923">unitycatalog/unitycatalog</text>
+  <text x="396" y="241" text-anchor="end" class="mono" font-size="11" fill="#435e55">4.0k ★</text>
+  <text x="446" y="241" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#112923">46</text>
+  <rect x="18" y="249" width="428" height="7" rx="3.5" fill="#e6efec"/>
+  <rect x="18" y="249" width="134" height="7" rx="3.5" fill="#176359"/>
+  <text x="18" y="278" class="sans" font-size="12.5" font-weight="600" fill="#112923">pingdotgg/t3code</text>
+  <text x="396" y="278" text-anchor="end" class="mono" font-size="11" fill="#435e55">104.9k ★</text>
+  <text x="446" y="278" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#112923">40</text>
+  <rect x="18" y="286" width="428" height="7" rx="3.5" fill="#e6efec"/>
+  <rect x="18" y="286" width="116" height="7" rx="3.5" fill="#176359"/>
+  <text x="18" y="315" class="sans" font-size="12.5" font-weight="600" fill="#112923">wesbos/snatch-cam</text>
+  <text x="396" y="315" text-anchor="end" class="mono" font-size="11" fill="#435e55">73 ★</text>
+  <text x="446" y="315" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#112923">21</text>
+  <rect x="18" y="323" width="428" height="7" rx="3.5" fill="#e6efec"/>
+  <rect x="18" y="323" width="61" height="7" rx="3.5" fill="#176359"/>
+  <text x="18" y="352" class="sans" font-size="12.5" font-weight="600" fill="#112923">lance-format/lance</text>
+  <text x="396" y="352" text-anchor="end" class="mono" font-size="11" fill="#435e55">7.5k ★</text>
+  <text x="446" y="352" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#112923">20</text>
+  <rect x="18" y="360" width="428" height="7" rx="3.5" fill="#e6efec"/>
+  <rect x="18" y="360" width="58" height="7" rx="3.5" fill="#176359"/>
+  <text x="18" y="389" class="sans" font-size="12.5" font-weight="600" fill="#112923">heyadam/tango</text>
+  <text x="396" y="389" text-anchor="end" class="mono" font-size="11" fill="#435e55">375 ★</text>
+  <text x="446" y="389" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#112923">14</text>
+  <rect x="18" y="397" width="428" height="7" rx="3.5" fill="#e6efec"/>
+  <rect x="18" y="397" width="41" height="7" rx="3.5" fill="#176359"/>
+  <rect x="480.5" y="144.5" width="359" height="275" rx="8" fill="#fbfdfc" stroke="#bdcdc7" stroke-width="1"/>
+  <text x="498" y="168" class="mono" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#435e55">CONTRIBUTION MIX</text>
+  <text x="822" y="168" text-anchor="end" class="mono" font-size="11" fill="#435e55">By PR type</text>
+  <line x1="498" y1="179.5" x2="822" y2="179.5" stroke="#d8e4e0" stroke-width="1"/>
+  <g clip-path="url(#mix-bar-clip)">
+    <rect x="498" y="194" width="324" height="12" fill="#e6efec"/>
+    <rect x="498.0" y="194" width="152.4" height="12" fill="#176359"/>
+    <rect x="648.9" y="194" width="1.5" height="12" fill="#fbfdfc"/>
+    <rect x="650.4" y="194" width="75.2" height="12" fill="#285779"/>
+    <rect x="724.1" y="194" width="1.5" height="12" fill="#fbfdfc"/>
+    <rect x="725.6" y="194" width="55.9" height="12" fill="#904311"/>
+    <rect x="780.0" y="194" width="1.5" height="12" fill="#fbfdfc"/>
+    <rect x="781.5" y="194" width="25.4" height="12" fill="#d97706"/>
+    <rect x="805.4" y="194" width="1.5" height="12" fill="#fbfdfc"/>
+    <rect x="806.9" y="194" width="15.1" height="12" fill="#627b73"/>
+  </g>
+  <rect x="498" y="220" width="8" height="8" rx="2" fill="#176359"/>
+  <text x="512" y="228" class="sans" font-size="11.5" fill="#112923">Bug Fixes</text>
+  <text x="652" y="228" text-anchor="end" class="mono" font-size="10.5" fill="#435e55">150 (47%)</text>
+  <rect x="668" y="220" width="8" height="8" rx="2" fill="#285779"/>
+  <text x="682" y="228" class="sans" font-size="11.5" fill="#112923">Maintenance</text>
+  <text x="822" y="228" text-anchor="end" class="mono" font-size="10.5" fill="#435e55">74 (23%)</text>
+  <rect x="498" y="240" width="8" height="8" rx="2" fill="#904311"/>
+  <text x="512" y="248" class="sans" font-size="11.5" fill="#112923">Performance</text>
+  <text x="652" y="248" text-anchor="end" class="mono" font-size="10.5" fill="#435e55">55 (17%)</text>
+  <rect x="668" y="240" width="8" height="8" rx="2" fill="#d97706"/>
+  <text x="682" y="248" class="sans" font-size="11.5" fill="#112923">Features</text>
+  <text x="822" y="248" text-anchor="end" class="mono" font-size="10.5" fill="#435e55">25 (8%)</text>
+  <rect x="498" y="260" width="8" height="8" rx="2" fill="#627b73"/>
+  <text x="512" y="268" class="sans" font-size="11.5" fill="#112923">Tests &amp; Docs</text>
+  <text x="652" y="268" text-anchor="end" class="mono" font-size="10.5" fill="#435e55">15 (5%)</text>
+  <line x1="498" y1="286.5" x2="822" y2="286.5" stroke="#d8e4e0" stroke-width="1"/>
+  <text x="498" y="306" class="mono" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#435e55">TOP TECHNICAL AREAS</text>
+  <text x="822" y="306" text-anchor="end" class="mono" font-size="11" fill="#435e55">Merged PRs</text>
+  <text x="498" y="328" class="sans" font-size="11.5" fill="#112923">Python</text>
+  <rect x="590" y="321" width="184" height="7" rx="3.5" fill="#e6efec"/>
+  <rect x="590" y="321" width="184" height="7" rx="3.5" fill="#285779"/>
+  <text x="822" y="328" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#112923">115</text>
+  <text x="498" y="347" class="sans" font-size="11.5" fill="#112923">Node / TS</text>
+  <rect x="590" y="340" width="184" height="7" rx="3.5" fill="#e6efec"/>
+  <rect x="590" y="340" width="130" height="7" rx="3.5" fill="#285779"/>
+  <text x="822" y="347" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#112923">81</text>
+  <text x="498" y="366" class="sans" font-size="11.5" fill="#112923">Apple apps</text>
+  <rect x="590" y="359" width="184" height="7" rx="3.5" fill="#e6efec"/>
+  <rect x="590" y="359" width="56" height="7" rx="3.5" fill="#285779"/>
+  <text x="822" y="366" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#112923">35</text>
+  <text x="498" y="385" class="sans" font-size="11.5" fill="#112923">Java</text>
+  <rect x="590" y="378" width="184" height="7" rx="3.5" fill="#e6efec"/>
+  <rect x="590" y="378" width="53" height="7" rx="3.5" fill="#285779"/>
+  <text x="822" y="385" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#112923">33</text>
+  <text x="498" y="404" class="sans" font-size="11.5" fill="#112923">Rust</text>
+  <rect x="590" y="397" width="184" height="7" rx="3.5" fill="#e6efec"/>
+  <rect x="590" y="397" width="38" height="7" rx="3.5" fill="#285779"/>
+  <text x="822" y="404" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#112923">24</text>
+  <text x="2" y="444" class="mono" font-size="10.5" fill="#435e55">Public merged upstream PRs only · greglum.com</text>
+  <text x="838" y="444" text-anchor="end" class="mono" font-size="10.5" fill="#435e55">github.com/greglum</text>
+</svg>

@@ -1,0 +1,145 @@
+{
+  "user": "greglum",
+  "name": "Greg Lum",
+  "location": "Seattle, WA",
+  "website": "https://greglum.com",
+  "linkedin": "https://www.linkedin.com/in/gregorylum",
+  "headline": "Solution Architect and Engineering Team Lead in Seattle, WA. I lead data and software teams supporting federal healthcare agencies through Deloitte, build local-first AI tools in the Kuro Suite, and contribute to open-source data, storage, and developer tooling.",
+  "allowed_repos": [
+    "lancedb/lancedb",
+    "unitycatalog/unitycatalog",
+    "pingdotgg/t3code",
+    "wesbos/snatch-cam",
+    "lance-format/lance",
+    "heyadam/tango",
+    "apache/iceberg-python",
+    "JanMarvin/openxlsx2",
+    "TanStack/virtual",
+    "vkpdeveloper/vmbridge",
+    "mlflow/mlflow",
+    "TanStack/charts",
+    "r-lib/conflicted",
+    "recharts/recharts",
+    "adobe/react-spectrum",
+    "omnigent-ai/omnigent",
+    "TanStack/hotkeys",
+    "tidyverse/haven"
+  ],
+  "core_ecosystems": [
+    {
+      "repo": "lancedb/lancedb",
+      "focus": "Python, Node.js, and Java SDK reliability, hybrid search, and query performance"
+    },
+    {
+      "repo": "unitycatalog/unitycatalog",
+      "focus": "Server credential key rotation, API hardening, and CLI filesystem handling"
+    },
+    {
+      "repo": "pingdotgg/t3code",
+      "focus": "Multi-provider agent orchestration, delta streaming, and runtime recovery"
+    },
+    {
+      "repo": "lance-format/lance",
+      "focus": "Full-text search performance, v2 reader diagnostics, and mem_wal correctness"
+    },
+    {
+      "repo": "apache/iceberg-python",
+      "focus": "PyIceberg catalog, schema, and table metadata correctness"
+    },
+    {
+      "repo": "JanMarvin/openxlsx2",
+      "focus": "Workbook API features and spreadsheet behavior in R"
+    },
+    {
+      "repo": "TanStack/virtual",
+      "focus": "Virtualization edge cases and TypeScript runtime stability"
+    },
+    {
+      "repo": "mlflow/mlflow",
+      "focus": "Tracking workflows and Python SDK reliability"
+    }
+  ],
+  "highlighted_prs": [
+    {
+      "repo": "unitycatalog/unitycatalog",
+      "number": 2628,
+      "tier": "Core",
+      "summary": "Added previous-key rotation for server credential encryption keys."
+    },
+    {
+      "repo": "lance-format/lance",
+      "number": 12939,
+      "tier": "Core",
+      "summary": "Batched BM25 full-text search statistics across unfolded compound leaves."
+    },
+    {
+      "repo": "lancedb/lancedb",
+      "number": 5865,
+      "tier": "Core",
+      "summary": "Added reset_background_loop and async context manager lifecycle support for Python AsyncConnection."
+    },
+    {
+      "repo": "lancedb/lancedb",
+      "number": 5868,
+      "tier": "Core",
+      "summary": "Exposed writeParams and readParams on Node.js table creation and open paths."
+    },
+    {
+      "repo": "pingdotgg/t3code",
+      "number": 56325,
+      "tier": "Core",
+      "summary": "Streamed linked-thread updates as incremental text deltas across server and client runtimes."
+    },
+    {
+      "repo": "pingdotgg/t3code",
+      "number": 54670,
+      "tier": "Core",
+      "summary": "Carried unread steering messages across Codex session restarts."
+    },
+    {
+      "repo": "JanMarvin/openxlsx2",
+      "number": 1750,
+      "tier": "Core",
+      "summary": "Added wb_unfreeze_pane() and wbWorkbook$unfreeze_pane() workbook APIs."
+    },
+    {
+      "repo": "lancedb/lancedb",
+      "number": 5855,
+      "tier": "High value",
+      "summary": "Added an ArrowIpc reader utility for Java query result bytes."
+    }
+  ],
+  "public_projects": [
+    {
+      "repo": "greglum/kuro-keep",
+      "language": "Rust",
+      "description": "Safe Rust AI, data, and application gateway with an integrated console."
+    },
+    {
+      "repo": "greglum/kuro-speak",
+      "language": "Swift",
+      "description": "On-device English dictation for Mac, iPhone, and iPad."
+    },
+    {
+      "repo": "greglum/kuroform",
+      "language": "JavaScript",
+      "description": "Coastal design system for Web, React, Tailwind v4, SwiftUI, and Rust/GPUI with W3C DTCG tokens and WCAG AA/AAA checks."
+    },
+    {
+      "repo": "greglum/kuro-evals",
+      "language": "Python",
+      "description": "Local tool-calling evaluations with synthetic jobs, strict evidence checks, and repeatable trials."
+    },
+    {
+      "repo": "greglum/skills",
+      "language": "Python",
+      "description": "Agent skills for review, design, motion, writing, and research workflows, with an installer and validator."
+    },
+    {
+      "repo": "greglum/design-lint",
+      "language": "JavaScript",
+      "description": "Component usage rules for React design systems."
+    }
+  ],
+  "latest_count": 8
+}
