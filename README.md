@@ -1,11 +1,13 @@
 I came to software through data analysis. Today I lead engineering teams supporting federal healthcare agencies, and I still write code alongside the developers I mentor. We build tools for searching documents, checking results against their sources and reviewing AI drafts.
 
+Outside work, I built [Kuro Suite](https://greglum.com/kuro-suite). In the demo, you can ask what's blocking a project, inspect the records behind the answer and approve a proposed change. It runs on sample data.
+
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/profile-breadth-mobile-dark.svg">
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/profile-breadth-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile-breadth-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/profile-breadth-light.svg">
-  <img alt="321 merged pull requests across 18 open-source projects with 226k combined stars. Largest: LanceDB 147, Unity Catalog 46, T3 Code 40, Lance 22, Snatch Cam 21, Tango 14, and 12 more." src="assets/profile-breadth-light.svg" width="840">
+  <img alt="323 merged pull requests across 18 open-source projects with 227k combined stars. Largest: LanceDB 147, Unity Catalog 46, T3 Code 42, Lance 22, Snatch Cam 21, Tango 14, and 12 more." src="assets/profile-breadth-light.svg" width="840">
 </picture>
 
 <picture>
@@ -43,7 +45,7 @@ A flagship pull request ships a new public API, CLI command or SDK capability, h
 | --- | ---: | --- |
 | [LanceDB](https://github.com/lancedb/lancedb) | 147 | [#5868](https://github.com/lancedb/lancedb/pull/5868) Write and read parameters for Node.js table creation and open |
 | [Unity Catalog](https://github.com/unitycatalog/unitycatalog) | 46 | [#2628](https://github.com/unitycatalog/unitycatalog/pull/2628) Encryption key rotation without recreating credentials |
-| [T3 Code](https://github.com/pingdotgg/t3code) | 40 | [#56325](https://github.com/pingdotgg/t3code/pull/56325) Text-delta streaming for linked threads |
+| [T3 Code](https://github.com/pingdotgg/t3code) | 42 | [#56325](https://github.com/pingdotgg/t3code/pull/56325) Text-delta streaming for linked threads |
 | [Lance](https://github.com/lance-format/lance) | 22 | [#12819](https://github.com/lance-format/lance/pull/12819) Concurrent deletion-vector loads during row takes |
 | [Snatch Cam](https://github.com/wesbos/snatch-cam) | 21 | [#110](https://github.com/wesbos/snatch-cam/pull/110) Keeps interrupted takes retryable when the duration read fails |
 | [Tango](https://github.com/heyadam/tango) | 14 | [#77](https://github.com/heyadam/tango/pull/77) WebSocket patch for sending and receiving text and JSON |

@@ -12,7 +12,7 @@ Each project links to my merged pull requests. The second link opens the most re
 
 ## Developer tools
 
-- [T3 Code](https://github.com/pingdotgg/t3code/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #59682](https://github.com/pingdotgg/t3code/pull/59682)
+- [T3 Code](https://github.com/pingdotgg/t3code/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #60703](https://github.com/pingdotgg/t3code/pull/60703)
 - [Omnigent](https://github.com/omnigent-ai/omnigent/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #18117](https://github.com/omnigent-ai/omnigent/pull/18117)
 - [vmbridge](https://github.com/vkpdeveloper/vmbridge/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #111](https://github.com/vkpdeveloper/vmbridge/pull/111)
 
