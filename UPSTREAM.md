@@ -5,14 +5,14 @@ Each project links to my merged pull requests. The second link opens the most re
 ## Data and storage
 
 - [LanceDB](https://github.com/lancedb/lancedb/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #6324](https://github.com/lancedb/lancedb/pull/6324)
-- [Lance](https://github.com/lance-format/lance/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #13069](https://github.com/lance-format/lance/pull/13069)
+- [Lance](https://github.com/lance-format/lance/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #13124](https://github.com/lance-format/lance/pull/13124)
 - [Unity Catalog](https://github.com/unitycatalog/unitycatalog/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #2585](https://github.com/unitycatalog/unitycatalog/pull/2585)
 - [PyIceberg](https://github.com/apache/iceberg-python/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #4852](https://github.com/apache/iceberg-python/pull/4852)
 - [MLflow](https://github.com/mlflow/mlflow/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #28962](https://github.com/mlflow/mlflow/pull/28962)
 
 ## Developer tools
 
-- [T3 Code](https://github.com/pingdotgg/t3code/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #60703](https://github.com/pingdotgg/t3code/pull/60703)
+- [T3 Code](https://github.com/pingdotgg/t3code/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #60716](https://github.com/pingdotgg/t3code/pull/60716)
 - [Omnigent](https://github.com/omnigent-ai/omnigent/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #18117](https://github.com/omnigent-ai/omnigent/pull/18117)
 - [vmbridge](https://github.com/vkpdeveloper/vmbridge/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #111](https://github.com/vkpdeveloper/vmbridge/pull/111)
 
