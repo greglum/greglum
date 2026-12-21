@@ -7,7 +7,7 @@ Outside work, I built [Kuro Suite](https://greglum.com/kuro-suite). In the demo,
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/profile-breadth-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile-breadth-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/profile-breadth-light.svg">
-  <img alt="365 merged pull requests across 18 open-source projects with 228k combined stars. Largest: LanceDB 162, Unity Catalog 46, Lance 45, T3 Code 43, Snatch Cam 21, Tango 14, and 12 more." src="assets/profile-breadth-light.svg" width="840">
+  <img alt="370 merged pull requests across 18 open-source projects with 229k combined stars. Largest: LanceDB 163, Lance 49, Unity Catalog 46, T3 Code 43, Snatch Cam 21, Tango 14, and 12 more." src="assets/profile-breadth-light.svg" width="840">
 </picture>
 
 <picture>
@@ -43,9 +43,9 @@ A flagship pull request ships a new public API, CLI command or SDK capability, h
 
 | Project | Merged | Highlight |
 | --- | ---: | --- |
-| [LanceDB](https://github.com/lancedb/lancedb) | 162 | [#5868](https://github.com/lancedb/lancedb/pull/5868) Write and read parameters for Node.js table creation and open |
+| [LanceDB](https://github.com/lancedb/lancedb) | 163 | [#5868](https://github.com/lancedb/lancedb/pull/5868) Write and read parameters for Node.js table creation and open |
+| [Lance](https://github.com/lance-format/lance) | 49 | [#12819](https://github.com/lance-format/lance/pull/12819) Concurrent deletion-vector loads during row takes |
 | [Unity Catalog](https://github.com/unitycatalog/unitycatalog) | 46 | [#2628](https://github.com/unitycatalog/unitycatalog/pull/2628) Encryption key rotation without recreating credentials |
-| [Lance](https://github.com/lance-format/lance) | 45 | [#12819](https://github.com/lance-format/lance/pull/12819) Concurrent deletion-vector loads during row takes |
 | [T3 Code](https://github.com/pingdotgg/t3code) | 43 | [#56325](https://github.com/pingdotgg/t3code/pull/56325) Text-delta streaming for linked threads |
 | [Snatch Cam](https://github.com/wesbos/snatch-cam) | 21 | [#110](https://github.com/wesbos/snatch-cam/pull/110) Keeps interrupted takes retryable when the duration read fails |
 | [Tango](https://github.com/heyadam/tango) | 14 | [#77](https://github.com/heyadam/tango/pull/77) WebSocket patch for sending and receiving text and JSON |
