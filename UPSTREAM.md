@@ -4,8 +4,8 @@ Each project links to my merged pull requests. The second link opens the most re
 
 ## Data and storage
 
-- [LanceDB](https://github.com/lancedb/lancedb/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #6598](https://github.com/lancedb/lancedb/pull/6598)
-- [Lance](https://github.com/lance-format/lance/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #13193](https://github.com/lance-format/lance/pull/13193)
+- [LanceDB](https://github.com/lancedb/lancedb/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #6652](https://github.com/lancedb/lancedb/pull/6652)
+- [Lance](https://github.com/lance-format/lance/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #13201](https://github.com/lance-format/lance/pull/13201)
 - [Unity Catalog](https://github.com/unitycatalog/unitycatalog/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #2585](https://github.com/unitycatalog/unitycatalog/pull/2585)
 - [PyIceberg](https://github.com/apache/iceberg-python/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #4846](https://github.com/apache/iceberg-python/pull/4846)
 - [MLflow](https://github.com/mlflow/mlflow/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #28962](https://github.com/mlflow/mlflow/pull/28962)
