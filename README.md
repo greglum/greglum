@@ -7,7 +7,7 @@ Outside work, I built [Kuro Suite](https://greglum.com/kuro-suite). In the demo,
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/profile-breadth-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile-breadth-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/profile-breadth-light.svg">
-  <img alt="395 merged pull requests across 18 open-source projects with 229k combined stars. Largest: LanceDB 174, Lance 57, Unity Catalog 50, T3 Code 43, Snatch Cam 21, Tango 14, and 12 more." src="assets/profile-breadth-light.svg" width="840">
+  <img alt="395 merged pull requests across 18 open-source projects with 230k combined stars. Largest: LanceDB 174, Lance 57, Unity Catalog 50, T3 Code 43, Snatch Cam 21, Tango 14, and 12 more." src="assets/profile-breadth-light.svg" width="840">
 </picture>
 
 <picture>
