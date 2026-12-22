@@ -4,7 +4,7 @@ Each project links to my merged pull requests. The second link opens the most re
 
 ## Data and storage
 
-- [LanceDB](https://github.com/lancedb/lancedb/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #6792](https://github.com/lancedb/lancedb/pull/6792)
+- [LanceDB](https://github.com/lancedb/lancedb/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #6803](https://github.com/lancedb/lancedb/pull/6803)
 - [Lance](https://github.com/lance-format/lance/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #13371](https://github.com/lance-format/lance/pull/13371)
 - [Unity Catalog](https://github.com/unitycatalog/unitycatalog/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #2690](https://github.com/unitycatalog/unitycatalog/pull/2690)
 - [PyIceberg](https://github.com/apache/iceberg-python/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #4850](https://github.com/apache/iceberg-python/pull/4850)
@@ -13,7 +13,7 @@ Each project links to my merged pull requests. The second link opens the most re
 ## Developer tools
 
 - [T3 Code](https://github.com/pingdotgg/t3code/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #60716](https://github.com/pingdotgg/t3code/pull/60716)
-- [Omnigent](https://github.com/omnigent-ai/omnigent/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #18117](https://github.com/omnigent-ai/omnigent/pull/18117)
+- [Omnigent](https://github.com/omnigent-ai/omnigent/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #18450](https://github.com/omnigent-ai/omnigent/pull/18450)
 - [vmbridge](https://github.com/vkpdeveloper/vmbridge/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #111](https://github.com/vkpdeveloper/vmbridge/pull/111)
 
 ## Mac and iOS

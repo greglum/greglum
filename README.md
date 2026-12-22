@@ -1,11 +1,13 @@
 I came to software through data analysis. Today I lead engineering teams supporting federal healthcare agencies, and I still write code alongside the developers I mentor. We build tools for searching documents, checking results against their sources and reviewing AI drafts.
 
+Outside work, I built [Kuro Suite](https://greglum.com/kuro-suite). In the demo, you can ask what's blocking a project, inspect the records behind the answer and approve a proposed change. It runs on sample data.
+
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/profile-breadth-mobile-dark.svg">
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/profile-breadth-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile-breadth-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/profile-breadth-light.svg">
-  <img alt="381 merged pull requests across 18 open-source projects with 229k combined stars. Largest: LanceDB 166, Lance 52, Unity Catalog 50, T3 Code 43, Snatch Cam 21, Tango 14, and 12 more." src="assets/profile-breadth-light.svg" width="840">
+  <img alt="389 merged pull requests across 18 open-source projects with 229k combined stars. Largest: LanceDB 173, Lance 52, Unity Catalog 50, T3 Code 43, Snatch Cam 21, Tango 14, and 12 more." src="assets/profile-breadth-light.svg" width="840">
 </picture>
 
 <picture>
@@ -41,7 +43,7 @@ A flagship pull request ships a new public API, CLI command or SDK capability, h
 
 | Project | Merged | Highlight |
 | --- | ---: | --- |
-| [LanceDB](https://github.com/lancedb/lancedb) | 166 | [#5868](https://github.com/lancedb/lancedb/pull/5868) Write and read parameters for Node.js table creation and open |
+| [LanceDB](https://github.com/lancedb/lancedb) | 173 | [#5868](https://github.com/lancedb/lancedb/pull/5868) Write and read parameters for Node.js table creation and open |
 | [Lance](https://github.com/lance-format/lance) | 52 | [#12819](https://github.com/lance-format/lance/pull/12819) Concurrent deletion-vector loads during row takes |
 | [Unity Catalog](https://github.com/unitycatalog/unitycatalog) | 50 | [#2628](https://github.com/unitycatalog/unitycatalog/pull/2628) Encryption key rotation without recreating credentials |
 | [T3 Code](https://github.com/pingdotgg/t3code) | 43 | [#56325](https://github.com/pingdotgg/t3code/pull/56325) Text-delta streaming for linked threads |
@@ -54,8 +56,8 @@ A flagship pull request ships a new public API, CLI command or SDK capability, h
 | [TanStack Virtual](https://github.com/TanStack/virtual) | 3 | [#1484](https://github.com/TanStack/virtual/pull/1484) Removed Lit hosts no longer observe scrolling |
 | [vmbridge](https://github.com/vkpdeveloper/vmbridge) | 3 | [#111](https://github.com/vkpdeveloper/vmbridge/pull/111) Skips malformed metadata files when listing servers |
 | [conflicted](https://github.com/r-lib/conflicted) | 2 | [#137](https://github.com/r-lib/conflicted/pull/137) Help lookups for automatically resolved conflicts |
+| [Omnigent](https://github.com/omnigent-ai/omnigent) | 2 | [#18117](https://github.com/omnigent-ai/omnigent/pull/18117) Keeps the session model when the SDK falls back to a default title |
 | [haven](https://github.com/tidyverse/haven) | 1 | [#875](https://github.com/tidyverse/haven/pull/875) File encoding in meta() for SAS and SPSS files |
-| [Omnigent](https://github.com/omnigent-ai/omnigent) | 1 | [#18117](https://github.com/omnigent-ai/omnigent/pull/18117) Keeps the session model when the SDK falls back to a default title |
 | [React Spectrum](https://github.com/adobe/react-spectrum) | 1 | [#10605](https://github.com/adobe/react-spectrum/pull/10605) Explicit errors for duplicate keys in collections |
 | [Recharts](https://github.com/recharts/recharts) | 1 | [#7813](https://github.com/recharts/recharts/pull/7813) Radar chart cursor during keyboard navigation |
 | [TanStack Hotkeys](https://github.com/TanStack/hotkeys) | 1 | [#383](https://github.com/TanStack/hotkeys/pull/383) Solid hotkey list rows persist when another hotkey changes |
