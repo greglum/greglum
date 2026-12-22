@@ -4,9 +4,9 @@ Each project links to my merged pull requests. The second link opens the most re
 
 ## Data and storage
 
-- [LanceDB](https://github.com/lancedb/lancedb/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #6783](https://github.com/lancedb/lancedb/pull/6783)
-- [Lance](https://github.com/lance-format/lance/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #13351](https://github.com/lance-format/lance/pull/13351)
-- [Unity Catalog](https://github.com/unitycatalog/unitycatalog/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #2585](https://github.com/unitycatalog/unitycatalog/pull/2585)
+- [LanceDB](https://github.com/lancedb/lancedb/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #6792](https://github.com/lancedb/lancedb/pull/6792)
+- [Lance](https://github.com/lance-format/lance/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #13371](https://github.com/lance-format/lance/pull/13371)
+- [Unity Catalog](https://github.com/unitycatalog/unitycatalog/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #2690](https://github.com/unitycatalog/unitycatalog/pull/2690)
 - [PyIceberg](https://github.com/apache/iceberg-python/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #4850](https://github.com/apache/iceberg-python/pull/4850)
 - [MLflow](https://github.com/mlflow/mlflow/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #28965](https://github.com/mlflow/mlflow/pull/28965)
 
@@ -25,7 +25,7 @@ Each project links to my merged pull requests. The second link opens the most re
 
 - [React Spectrum](https://github.com/adobe/react-spectrum/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #10605](https://github.com/adobe/react-spectrum/pull/10605)
 - [TanStack Virtual](https://github.com/TanStack/virtual/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #1486](https://github.com/TanStack/virtual/pull/1486)
-- [TanStack Charts](https://github.com/TanStack/charts/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #163](https://github.com/TanStack/charts/pull/163)
+- [TanStack Charts](https://github.com/TanStack/charts/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #165](https://github.com/TanStack/charts/pull/165)
 - [TanStack Hotkeys](https://github.com/TanStack/hotkeys/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #383](https://github.com/TanStack/hotkeys/pull/383)
 - [Recharts](https://github.com/recharts/recharts/pulls?q=is:pr%20is:merged%20author:greglum) · [Latest merge #7813](https://github.com/recharts/recharts/pull/7813)
 
