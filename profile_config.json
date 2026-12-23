@@ -3,6 +3,53 @@
   "intro": [
     "I came to software through data analysis. Today I lead engineering teams supporting federal healthcare agencies, and I still write code alongside the developers I mentor. We build tools for searching documents, checking results against their sources and reviewing AI drafts."
   ],
+  "links": [
+    {
+      "label": "greglum.com",
+      "url": "https://greglum.com"
+    },
+    {
+      "label": "Journey",
+      "url": "https://greglum.com/journey"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/gregorylum/"
+    }
+  ],
+  "path": {
+    "title": "From patient care to software",
+    "subtitle": "I grew up in Honolulu and now call Seattle home.",
+    "steps": [
+      {
+        "year": "Earlier",
+        "role": "Behavior therapist and research assistant"
+      },
+      {
+        "year": "2021",
+        "role": "Data analyst"
+      },
+      {
+        "year": "2022",
+        "role": "Software engineer"
+      },
+      {
+        "year": "2023",
+        "role": "Software engineering team lead"
+      },
+      {
+        "year": "2024 to present",
+        "role": "Solution architect and engineering team lead"
+      }
+    ]
+  },
+  "education": [
+    "MS, Health Informatics and Analytics, Tufts University School of Medicine",
+    "MS, Behavior Analysis, Northeastern University",
+    "Post-baccalaureate study, Psychology, Columbia University",
+    "BA, English, Northeastern University"
+  ],
+  "open_source": "I contribute to open-source projects in data storage, developer tools, Mac and iOS apps, web interfaces and R. Every figure below comes from a merged pull request.",
   "groups": [
     {
       "name": "Data and storage",

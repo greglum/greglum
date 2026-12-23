@@ -7,6 +7,7 @@ strict CSP, so outlined glyphs render the same on every OS without font requests
 
 from __future__ import annotations
 
+import functools
 import html
 import io
 import pathlib
@@ -30,6 +31,17 @@ def _compact_path(path_d: str) -> str:
         return f"{rounded:.1f}"
 
     return _NUM_RE.sub(_fmt, path_d)
+
+
+@functools.lru_cache(maxsize=None)
+def _instance_ttf(woff2_bytes: bytes, wght: float) -> bytes:
+    """One static TTF per weight, shared by every chart in a run."""
+    base = TTFont(io.BytesIO(woff2_bytes), recalcTimestamp=False)
+    static = instancer.instantiateVariableFont(base, {"wght": wght}, inplace=False)
+    buf = io.BytesIO()
+    static.flavor = None
+    static.save(buf)
+    return buf.getvalue()
 
 
 @dataclass
@@ -59,12 +71,7 @@ class SvgTypeEngine:
         self._used_paths.clear()
 
     def _load_face(self, key: str, woff2_bytes: bytes, axes: dict[str, float]) -> _Face:
-        base = TTFont(io.BytesIO(woff2_bytes), recalcTimestamp=False)
-        static = instancer.instantiateVariableFont(base, axes, inplace=False)
-        buf = io.BytesIO()
-        static.flavor = None
-        static.save(buf)
-        ttf_bytes = buf.getvalue()
+        ttf_bytes = _instance_ttf(woff2_bytes, axes["wght"])
 
         ttfont = TTFont(io.BytesIO(ttf_bytes), recalcTimestamp=False)
         hb_blob = hb.Blob(ttf_bytes)

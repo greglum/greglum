@@ -1,5 +1,32 @@
+<p>
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/profile-path-mobile-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/profile-path-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-path-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-path-light.svg">
+  <img alt="From patient care to software. I grew up in Honolulu and now call Seattle home. Career path, oldest first. Earlier: Behavior therapist and research assistant. 2021: Data analyst. 2022: Software engineer. 2023: Software engineering team lead. 2024 to present: Solution architect and engineering team lead." src="assets/profile-path-light.svg" width="840">
+</picture>
+</p>
+
 I came to software through data analysis. Today I lead engineering teams supporting federal healthcare agencies, and I still write code alongside the developers I mentor. We build tools for searching documents, checking results against their sources and reviewing AI drafts.
 
+**[greglum.com](https://greglum.com)** · [Journey](https://greglum.com/journey) · [LinkedIn](https://www.linkedin.com/in/gregorylum/)
+
+## Open source
+
+I contribute to open-source projects in data storage, developer tools, Mac and iOS apps, web interfaces and R. Every figure below comes from a merged pull request.
+
+<p>
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/profile-results-mobile-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/profile-results-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-results-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-results-light.svg">
+  <img alt="Measured results from four flagship pull requests. Lance #12819, 24× faster: Deletion vectors now load in parallel during row takes (32 fragments, cold, 32-way I/O, 10 ms added per read). T3 Code #56325, 12× less data per update: Linked threads now stream only the new text (Bytes per streaming tick, local relay test). Lance #12939, 3× fewer statistics reads: Compound full-text queries share one statistics fetch (Index statistics reads for a 7-leaf query, counted in tests). Unity Catalog #2628, 0 credentials to recreate: Server encryption keys now rotate in place (Old keys stay readable and secrets re-encrypt at startup)." src="assets/profile-results-light.svg" width="840">
+</picture>
+</p>
+
+<p>
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/profile-breadth-mobile-dark.svg">
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/profile-breadth-mobile-light.svg">
@@ -7,16 +34,9 @@ I came to software through data analysis. Today I lead engineering teams support
   <source media="(prefers-color-scheme: light)" srcset="assets/profile-breadth-light.svg">
   <img alt="416 merged pull requests across 18 open-source projects with 230k combined stars. Largest: LanceDB 178, Lance 72, Unity Catalog 52, T3 Code 43, Snatch Cam 21, Tango 14, and 12 more." src="assets/profile-breadth-light.svg" width="840">
 </picture>
+</p>
 
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/profile-results-mobile-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/profile-results-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-results-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-results-light.svg">
-  <img alt="Measured results from four of 26 flagship pull requests. Lance #12819, 24× faster: Deletion vectors now load in parallel during row takes (32 fragments, cold, 32-way I/O, 10 ms added per read). T3 Code #56325, 12× less data per update: Linked threads now stream only the new text (Bytes per streaming tick, local relay test). Lance #12939, 3× fewer statistics reads: Compound full-text queries share one statistics fetch (Index statistics reads for a 7-leaf query, counted in tests). Unity Catalog #2628, 0 credentials to recreate: Server encryption keys now rotate in place (Old keys stay readable and secrets re-encrypt at startup)." src="assets/profile-results-light.svg" width="840">
-</picture>
-
-A flagship pull request ships a new public API, CLI command or SDK capability, hardens security, delivers a measured speedup or I/O reduction, or fixes a reliability problem that spans several layers, with tests. 26 of my merged pull requests meet that bar.
+A flagship pull request ships a new public API, CLI command or SDK capability, hardens security, delivers a measured speedup or I/O reduction, or fixes a reliability problem that spans several layers, with tests.
 
 <details>
 <summary><strong>Flagship highlights</strong></summary>
@@ -63,3 +83,10 @@ A flagship pull request ships a new public API, CLI command or SDK capability, h
 </details>
 
 [Browse my merged pull requests by project](https://github.com/greglum/greglum/blob/main/UPSTREAM.md)
+
+## Education
+
+- MS, Health Informatics and Analytics, Tufts University School of Medicine
+- MS, Behavior Analysis, Northeastern University
+- Post-baccalaureate study, Psychology, Columbia University
+- BA, English, Northeastern University

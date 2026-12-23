@@ -1,4 +1,4 @@
-"""Dashboard SVGs for the GitHub profile: a project treemap and four measured results.
+"""Profile SVGs: a career path, a project treemap and four measured results.
 
 Each chart renders at two widths: 840 for desktop and 420 for phones. The README picks
 one per viewport and color scheme with <picture> media queries. All text is outlined
@@ -135,6 +135,10 @@ def dot(cx: float, cy: float, r: float, fill: str) -> str:
     return f'  <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:g}" fill="{fill}"/>'
 
 
+def ring(cx: float, cy: float, r: float, stroke: str, alpha: float) -> str:
+    return f'  <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:g}" fill="none" stroke="{stroke}" stroke-width="1.5" stroke-opacity="{alpha:.3f}"/>'
+
+
 def _fit(eng: SvgTypeEngine, face: str, text: str, sizes: tuple[float, ...], width: float) -> float | None:
     for size in sizes:
         if eng.measure(face, text, size) <= width:
@@ -142,10 +146,106 @@ def _fit(eng: SvgTypeEngine, face: str, text: str, sizes: tuple[float, ...], wid
     return None
 
 
+# ---------------------------------------------------------------- path
+
+
+def path_alt(m: dict) -> str:
+    p = m["path"]
+    steps = " ".join(f"{s['year']}: {s['role']}." for s in p["steps"])
+    return f"{p['title']}. {p['subtitle']} Career path, oldest first. {steps}"
+
+
+def render_path(m: dict, theme: Theme, width: int) -> str:
+    """The page lead: a headline and one stop per role. Reads only `path` from the config."""
+    eng = SvgTypeEngine(FONT_PATH)
+    p = m["path"]
+    steps = p["steps"]
+    last = len(steps) - 1
+    fg, muted = theme.fg, theme.muted
+    compact = width < DESKTOP
+    body: list[str] = []
+
+    title_size = _fit(eng, "sans_600", p["title"], (26, 24, 22) if compact else (34, 30, 26), width)
+    if title_size is None:
+        raise ValueError(f"Path title does not fit: {p['title']!r}")
+    y = title_size + 2
+    body.append(eng.text("sans_600", p["title"], 0, y, title_size, fg, tracking_em=-0.02))
+    sub_size = 14.0 if compact else 16.0
+    for line in eng.wrap_lines("sans_400", p["subtitle"], sub_size, width, max_lines=2):
+        y += 24 if not compact else 22
+        body.append(eng.text("sans_400", line, 0, y, sub_size, muted))
+
+    def stop(cx: float, cy: float, now: bool) -> None:
+        if now:
+            body.append(ring(cx, cy, 10, theme.accent, 0.40))
+        body.append(dot(cx, cy, 5.5 if now else 4.5, theme.accent if now else muted))
+
+    if compact:
+        # Vertical rail with one row per role.
+        cx, tx, row = 11.0, 34.0, 60.0
+        top = y + 40
+        body.append(rect(cx - 1, top, 2, row * last, 1, muted, theme.track_alpha * 1.4))
+        for i, step in enumerate(steps):
+            cy = top + i * row
+            now = i == last
+            stop(cx, cy, now)
+            body.append(eng.text("sans_600" if now else "sans_500", step["year"], tx, cy - 6, 13.5, theme.accent if now else muted, tnum=True))
+            size = _fit(eng, "sans_600", step["role"], (16, 15, 14), width - tx)
+            if size is None:
+                raise ValueError(f"Path role does not fit: {step['role']!r}")
+            body.append(eng.text("sans_600", step["role"], tx, cy + 15, size, fg))
+        height = top + row * last + 32
+        defs = None
+    else:
+        # Horizontal rail: stops left to right, fading out past the current role.
+        col = width / len(steps)
+        top = y + 62
+        xs = [i * col + 11 for i in range(len(steps))]
+        body.append(rect(xs[0], top - 1, xs[-1] - xs[0], 2, 1, muted, theme.track_alpha * 1.4))
+        body.append(rect(xs[-1], top - 1, width - xs[-1], 2, 1, "url(#fade)"))
+        lines_max = 1
+        for i, (step, cx) in enumerate(zip(steps, xs)):
+            now = i == last
+            stop(cx, top, now)
+            tx = i * col
+            body.append(eng.text("sans_600" if now else "sans_500", step["year"], tx, top - 22, 13, theme.accent if now else muted, tnum=True))
+            lines = eng.wrap_lines("sans_600", step["role"], 14.5, col - 20, max_lines=3)
+            lines_max = max(lines_max, len(lines))
+            for j, line in enumerate(lines):
+                body.append(eng.text("sans_600", line, tx, top + 32 + j * 19, 14.5, fg))
+        height = top + 32 + (lines_max - 1) * 19 + 14
+        defs = [
+            '    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">'
+            f'<stop offset="0" stop-color="{theme.accent}" stop-opacity="0.55"/>'
+            f'<stop offset="1" stop-color="{theme.accent}" stop-opacity="0"/></linearGradient>'
+        ]
+    return svg_doc(width, height, path_alt(m), body, eng, defs)
+
+
 # ---------------------------------------------------------------- breadth
 
 
 FLAG_KEY = "Has flagship pull requests"
+TILE_MIN = 8  # projects below this many merged PRs always share the "more projects" tile
+
+
+def _tiles(repos: list[dict], folded: int) -> tuple[list[dict], list[dict]]:
+    """One tile per project; the `folded` smallest projects share one neutral tile."""
+    ordered = sorted(repos, key=lambda r: (-r["merged"], r["label"].lower()))
+    keep = len(ordered) - folded
+    tiles, tail = ordered[:keep], ordered[keep:]
+    if tail:
+        tiles.append(
+            {
+                "label": f"{len(tail)} more projects",
+                "short": f"{len(tail)} more",
+                "merged": sum(r["merged"] for r in tail),
+                "flagship": sum(r["flagship"] for r in tail),
+                "group": None,
+            }
+        )
+    tiles.sort(key=lambda r: (-r["merged"], r["label"].lower()))
+    return tiles, sorted(tail, key=lambda r: (-r["stars"], r["label"].lower()))
 
 
 def breadth_alt(m: dict) -> str:
@@ -184,19 +284,28 @@ def render_breadth(m: dict, theme: Theme, width: int) -> str:
         top, height = 96.0, 340.0
 
     # Squarified treemap: one tile per project; the long tail shares one neutral tile.
+    # Fold one more project into that tile until every tile has room for its name.
     gap = 5.0 if not compact else 4.0
     half = gap / 2
     ox, oy, ow, oh = -half, top - half, width + gap, height + gap
-    tiles = m["tiles"]
     scale = (ow * oh) / m["total"]
-    for tile, (rx, ry, rw, rh) in zip(tiles, squarify([t["merged"] * scale for t in tiles], ox, oy, ow, oh)):
-        x, y, w, h = rx + half, ry + half, rw - gap, rh - gap
+    repos = [r for g in m["groups"] for r in g["repos"]]
+    small = sum(1 for r in repos if r["merged"] < TILE_MIN)
+    probe = SvgTypeEngine(FONT_PATH)  # trial layouts must not add glyphs to this chart
+    for folded in range(0 if small == 1 else small, len(repos) + 1):
+        if folded == 1:
+            continue  # a shared tile needs at least two projects
+        tiles, tail = _tiles(repos, folded)
+        boxes = [(rx + half, ry + half, rw - gap, rh - gap) for rx, ry, rw, rh in squarify([t["merged"] * scale for t in tiles], ox, oy, ow, oh)]
+        if all(_tile_content(probe, theme, tile, *box) is not None for tile, box in zip(tiles, boxes)):
+            break
+    for tile, (x, y, w, h) in zip(tiles, boxes):
         gi = tile["group"]
         color = theme.muted if gi is None else theme.groups[gi]
         fill = "url(#gn)" if gi is None else f"url(#g{gi})"
         radius = 10 if min(w, h) >= 40 else 6
         body.append(rect(x, y, w, h, radius, fill, None, color, theme.stroke_alpha))
-        body.extend(_tile_content(eng, theme, tile, x, y, w, h))
+        body.extend(_tile_content(eng, theme, tile, x, y, w, h) or [])
 
     # Legend: group swatches with merged counts, flowing onto new rows as needed.
     size = 13.0
@@ -221,8 +330,8 @@ def render_breadth(m: dict, theme: Theme, width: int) -> str:
         lx += item_w + 22
 
     # The projects inside the shared tile, most-starred first.
-    if m["tail"]:
-        text = "More projects: " + ", ".join(r["label"] for r in m["tail"])
+    if tail:
+        text = "More projects: " + ", ".join(r["label"] for r in tail)
         for line in eng.wrap_lines("sans_400", text, size, width, max_lines=3):
             ly += row_h if line else 0
             body.append(eng.text("sans_400", line, 0, ly, size, muted))
@@ -236,7 +345,16 @@ def render_breadth(m: dict, theme: Theme, width: int) -> str:
     return svg_doc(width, ly + 12, breadth_alt(m), body, eng, grads)
 
 
-def _tile_content(eng: SvgTypeEngine, theme: Theme, repo: dict, x: float, y: float, w: float, h: float) -> list[str]:
+def _tile_content(eng: SvgTypeEngine, theme: Theme, repo: dict, x: float, y: float, w: float, h: float) -> list[str] | None:
+    """A tile's name and count, or None when neither its name nor its short name fits."""
+    for label in filter(None, (repo["label"], repo.get("short"))):
+        out = _named_tile(eng, theme, repo, label, x, y, w, h)
+        if out is not None:
+            return out
+    return None
+
+
+def _named_tile(eng: SvgTypeEngine, theme: Theme, repo: dict, label: str, x: float, y: float, w: float, h: float) -> list[str] | None:
     out: list[str] = []
     fg, muted = theme.fg, theme.muted
     flag = repo["flagship"] > 0
@@ -244,7 +362,7 @@ def _tile_content(eng: SvgTypeEngine, theme: Theme, repo: dict, x: float, y: flo
     if w >= 150 and h >= 120:
         # Hero tile: name on top, large count at the bottom.
         pad = 14.0
-        out.append(eng.text("sans_600", repo["label"], x + pad + 1, y + pad + 18, 16, fg))
+        out.append(eng.text("sans_600", label, x + pad + 1, y + pad + 18, 16, fg))
         if flag:
             out.append(dot(x + w - pad - 4, y + pad + 12, 4, theme.marker))
         count = str(repo["merged"])
@@ -255,11 +373,11 @@ def _tile_content(eng: SvgTypeEngine, theme: Theme, repo: dict, x: float, y: flo
 
     pad = 11.0 if w >= 70 else 8.0
     room = w - 2 * pad - (10 if flag else 0)
-    size = _fit(eng, "sans_600", repo["label"], (14, 13, 12), room) if h >= 40 else None
+    size = _fit(eng, "sans_600", label, (14, 13, 12), room) if h >= 40 else None
     if size is not None:
         if flag:
             out.append(dot(x + w - pad, y + pad + 1, 3.5, theme.marker))
-        out.append(eng.text("sans_600", repo["label"], x + pad, y + pad + size, size, fg))
+        out.append(eng.text("sans_600", label, x + pad, y + pad + size, size, fg))
         if h >= 40 + size:
             line = f"{repo['merged']} merged"
             if eng.measure("sans_400", line, 12) > w - 2 * pad:
@@ -267,7 +385,7 @@ def _tile_content(eng: SvgTypeEngine, theme: Theme, repo: dict, x: float, y: flo
             out.append(eng.text("sans_400", line, x + pad, y + pad + size + 18, 12, muted, tnum=True))
         return out
 
-    words = repo["label"].split()
+    words = label.split()
     if len(words) == 2 and h >= 64:
         wsize = next((sz for sz in (13, 12) if max(eng.measure("sans_600", wd, sz) for wd in words) <= room), None)
         if wsize is not None:
@@ -279,21 +397,16 @@ def _tile_content(eng: SvgTypeEngine, theme: Theme, repo: dict, x: float, y: flo
             out.append(eng.text("sans_400", str(repo["merged"]), x + pad, y + pad + 2 * wsize + 21, 12, muted, tnum=True))
             return out
 
-    vsize = _fit(eng, "sans_600", repo["label"], (14, 13, 12), h - 2 * pad - 34) if w >= 30 else None
+    vsize = _fit(eng, "sans_600", label, (14, 13, 12), h - 2 * pad - 34) if w >= 30 else None
     if vsize is not None:
         # Tall, narrow tile: count on top, flagship dot below it, name reading upward.
         out.append(eng.text("sans_500", str(repo["merged"]), x + w / 2, y + pad + 12, 12, muted, anchor="middle", tnum=True))
         if flag:
             out.append(dot(x + w / 2, y + pad + 26, 3.5, theme.marker))
-        label = eng.text("sans_600", repo["label"], 0, 0, vsize, fg)
-        out.append(f'  <g transform="translate({x + w / 2 + vsize * 0.36:.1f},{y + h - pad:.1f}) rotate(-90)">{label.strip()}</g>')
+        text = eng.text("sans_600", label, 0, 0, vsize, fg)
+        out.append(f'  <g transform="translate({x + w / 2 + vsize * 0.36:.1f},{y + h - pad:.1f}) rotate(-90)">{text.strip()}</g>')
         return out
-
-    if flag:
-        out.append(dot(x + w - 7, y + 7, 3, theme.marker))
-    if w >= 24 and h >= 22:
-        out.append(eng.text("sans_500", str(repo["merged"]), x + w / 2, y + h / 2 + 4.5, 12, fg, anchor="middle", tnum=True))
-    return out
+    return None
 
 
 # ---------------------------------------------------------------- results
@@ -301,7 +414,7 @@ def _tile_content(eng: SvgTypeEngine, theme: Theme, repo: dict, x: float, y: flo
 
 def results_alt(m: dict) -> str:
     parts = [f"{r['label']} #{r['number']}, {r['value']} {r['unit']}: {r['text']} ({r['note']})." for r in m["results"]]
-    return f"Measured results from four of {m['flagship']} flagship pull requests. " + " ".join(parts)
+    return "Measured results from four flagship pull requests. " + " ".join(parts)
 
 
 def render_results(m: dict, theme: Theme, width: int) -> str:
@@ -311,7 +424,7 @@ def render_results(m: dict, theme: Theme, width: int) -> str:
     compact = width < DESKTOP
 
     body.append(eng.text("sans_600", "Measured results", 0, 26, 20 if compact else 22, fg, tracking_em=-0.01))
-    sub = f"Four of {m['flagship']} flagship pull requests. Figures come from each pull request's description."
+    sub = "Four flagship pull requests. Figures come from each pull request's description."
     sub_size = 13.0 if compact else 15.0
     lines = eng.wrap_lines("sans_400", sub, sub_size, width, max_lines=2)
     for i, line in enumerate(lines):

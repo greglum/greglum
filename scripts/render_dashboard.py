@@ -7,10 +7,11 @@
 #   "uharfbuzz==0.57.0",
 # ]
 # ///
-"""Render the GitHub profile: README.md, UPSTREAM.md and four dashboard SVGs.
+"""Render the GitHub profile: README.md, UPSTREAM.md and the SVGs in assets/.
 
-Data comes from public merged pull requests by the configured user in allowlisted
-repositories (live `gh api graphql`, or fixtures for offline runs). Text is outlined
+All copy lives in profile_config.json. Counts come from public merged pull requests
+by the configured user in allowlisted repositories (live `gh api graphql`, or fixtures
+for offline runs). The career path reads only the config. Text is outlined
 with Kurofoam Sans so the SVGs render identically through GitHub's image proxy.
 Outputs carry no timestamps, so a run with unchanged data writes nothing.
 
@@ -33,10 +34,11 @@ ROOT = SCRIPTS.parent
 sys.path.insert(0, str(SCRIPTS))
 
 import update_profile as up  # noqa: E402
-from profile_svgs import DARK, DESKTOP, LIGHT, MOBILE, breadth_alt, render_breadth, render_results, results_alt  # noqa: E402
+from profile_svgs import DARK, DESKTOP, LIGHT, MOBILE, breadth_alt, path_alt, render_breadth, render_path, render_results, results_alt  # noqa: E402
 
 MOBILE_QUERY = "(max-width: 640px)"
 PR_KEY_RE = re.compile(r"^([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)#([1-9][0-9]*)$")
+LINK_RE = re.compile(r"^https://[A-Za-z0-9.-]+(/[A-Za-z0-9._/-]*)?$")
 
 
 # ---------------------------------------------------------------- data
@@ -90,28 +92,29 @@ def _bar_label(headline: str, value: float, unit: object, where: str) -> str:
     return f"{number} {str(unit or '').strip()}".strip()
 
 
-TILE_MIN = 8  # projects below this many merged PRs share one "more projects" tile
-
-
-def _treemap_tiles(groups: list[dict]) -> tuple[list[dict], list[dict]]:
-    repos = [r for g in groups for r in g["repos"]]
-    big = [r for r in repos if r["merged"] >= TILE_MIN]
-    tail = [r for r in repos if r["merged"] < TILE_MIN]
-    tiles = list(big)
-    if len(tail) == 1:
-        tiles.append(tail[0])
-        tail = []
-    elif tail:
-        tiles.append(
-            {
-                "label": f"{len(tail)} more projects",
-                "merged": sum(r["merged"] for r in tail),
-                "flagship": sum(r["flagship"] for r in tail),
-                "group": None,
-            }
-        )
-    tiles.sort(key=lambda r: (-r["merged"], r["label"].lower()))
-    return tiles, sorted(tail, key=lambda r: (-r["stars"], r["label"].lower()))
+def _site_content(cfg: dict) -> dict:
+    """The hand-written parts of the page: links, career path, education and section copy."""
+    links = []
+    for idx, item in enumerate(cfg.get("links") or []):
+        url = str((item or {}).get("url") or "")
+        if not LINK_RE.match(url):
+            raise ValueError(f"links[{idx}]: invalid URL {url!r}")
+        links.append({"label": _clean_text(item.get("label"), f"links[{idx}]"), "url": url})
+    if not links:
+        raise ValueError("links: list is empty")
+    path = cfg.get("path") or {}
+    steps = [
+        {"year": _clean_text((s or {}).get("year"), f"path.steps[{i}]"), "role": _clean_text((s or {}).get("role"), f"path.steps[{i}]")}
+        for i, s in enumerate(path.get("steps") or [])
+    ]
+    if len(steps) < 2:
+        raise ValueError("path.steps: at least two steps are required")
+    return {
+        "links": links,
+        "path": {"title": _clean_text(path.get("title"), "path.title"), "subtitle": _clean_text(path.get("subtitle"), "path.subtitle"), "steps": steps},
+        "education": [_clean_text(e, "education") for e in cfg.get("education") or []],
+        "open_source": _clean_text(cfg.get("open_source"), "open_source"),
+    }
 
 
 def build_model(cfg: dict, groups: list[dict], by_key: dict, by_repo: dict, stars: dict[str, int]) -> dict:
@@ -214,14 +217,13 @@ def build_model(cfg: dict, groups: list[dict], by_key: dict, by_repo: dict, star
     return {
         "user": cfg["user"],
         "intro": [_clean_text(p, "intro") for p in cfg.get("intro") or []],
+        **_site_content(cfg),
         "definition": _clean_text(cfg.get("flagship_definition"), "flagship_definition"),
         "total": len(by_key),
         "repos": len(labels),
         "stars": sum(stars.values()),
         "flagship": len(flagship),
         "groups": model_groups,
-        "tiles": _treemap_tiles(model_groups)[0],
-        "tail": _treemap_tiles(model_groups)[1],
         "results": results,
         "highlights": highlights,
         "repo_highlights": repo_hl,
@@ -238,6 +240,7 @@ def _md(text: str) -> str:
 def picture(name: str, alt: str) -> list[str]:
     src = lambda size, theme: f"assets/profile-{name}-{size}{theme}.svg"  # noqa: E731
     return [
+        "<p>",
         "<picture>",
         f'  <source media="{MOBILE_QUERY} and (prefers-color-scheme: dark)" srcset="{src("mobile-", "dark")}">',
         f'  <source media="{MOBILE_QUERY} and (prefers-color-scheme: light)" srcset="{src("mobile-", "light")}">',
@@ -245,17 +248,22 @@ def picture(name: str, alt: str) -> list[str]:
         f'  <source media="(prefers-color-scheme: light)" srcset="{src("", "light")}">',
         f'  <img alt="{html.escape(alt, quote=True)}" src="{src("", "light")}" width="{DESKTOP}">',
         "</picture>",
+        "</p>",
     ]
 
 
 def render_readme(m: dict) -> str:
     pr = lambda repo, num: f"https://github.com/{repo}/pull/{num}"  # noqa: E731
-    lines: list[str] = []
+    lines: list[str] = picture("path", path_alt(m)) + [""]
     for para in m["intro"]:
         lines.extend([para, ""])
-    lines.extend(picture("breadth", breadth_alt(m)) + [""])
+    first, *rest = m["links"]
+    lines.extend([" \u00b7 ".join([f"**[{first['label']}]({first['url']})**"] + [f"[{x['label']}]({x['url']})" for x in rest]), ""])
+
+    lines.extend(["## Open source", "", m["open_source"], ""])
     lines.extend(picture("results", results_alt(m)) + [""])
-    lines.extend([f"{m['definition']} {m['flagship']} of my merged pull requests meet that bar.", ""])
+    lines.extend(picture("breadth", breadth_alt(m)) + [""])
+    lines.extend([m["definition"], ""])
 
     lines.extend(["<details>", "<summary><strong>Flagship highlights</strong></summary>", ""])
     lines.extend(["| Project | Pull request | What changed |", "| --- | --- | --- |"])
@@ -274,6 +282,9 @@ def render_readme(m: dict) -> str:
         )
     lines.extend(["", "</details>", ""])
     lines.extend(["[Browse my merged pull requests by project](https://github.com/greglum/greglum/blob/main/UPSTREAM.md)", ""])
+
+    if m["education"]:
+        lines.extend(["## Education", ""] + [f"- {_md(e)}" for e in m["education"]] + [""])
     return "\n".join(lines)
 
 
@@ -316,6 +327,7 @@ def main() -> int:
         for prefix, width in (("", DESKTOP), ("mobile-", MOBILE)):
             outputs[f"assets/profile-breadth-{prefix}{theme.name}.svg"] = render_breadth(model, theme, width).encode("utf-8")
             outputs[f"assets/profile-results-{prefix}{theme.name}.svg"] = render_results(model, theme, width).encode("utf-8")
+            outputs[f"assets/profile-path-{prefix}{theme.name}.svg"] = render_path(model, theme, width).encode("utf-8")
 
     changed = [rel for rel, data in outputs.items() if not (args.out_dir / rel).exists() or (args.out_dir / rel).read_bytes() != data]
     if not changed:
