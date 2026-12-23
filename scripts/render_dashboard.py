@@ -16,6 +16,10 @@ with Kurofoam Sans so the SVGs render identically through GitHub's image proxy.
 Outputs carry no timestamps, so a run with unchanged data writes nothing.
 
 Run with: uv run scripts/render_dashboard.py [--out-dir DIR] [--check]
+
+To change the page: edit profile_config.json, run this script, look at the result with
+scripts/preview.py, then commit the config and every changed output together. The
+scheduled refresh only commits README.md, UPSTREAM.md and the breadth and results SVGs.
 """
 
 from __future__ import annotations

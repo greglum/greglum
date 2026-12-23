@@ -346,15 +346,17 @@ def render_breadth(m: dict, theme: Theme, width: int) -> str:
 
 
 def _tile_content(eng: SvgTypeEngine, theme: Theme, repo: dict, x: float, y: float, w: float, h: float) -> list[str] | None:
-    """A tile's name and count, or None when neither its name nor its short name fits."""
-    for label in filter(None, (repo["label"], repo.get("short"))):
-        out = _named_tile(eng, theme, repo, label, x, y, w, h)
-        if out is not None:
-            return out
+    """A tile's name and count, or None when no name fits. Upright names win over rotated ones."""
+    labels = [label for label in (repo["label"], repo.get("short")) if label]
+    for rotated in (False, True):
+        for label in labels:
+            out = _named_tile(eng, theme, repo, label, x, y, w, h, rotated)
+            if out is not None:
+                return out
     return None
 
 
-def _named_tile(eng: SvgTypeEngine, theme: Theme, repo: dict, label: str, x: float, y: float, w: float, h: float) -> list[str] | None:
+def _named_tile(eng: SvgTypeEngine, theme: Theme, repo: dict, label: str, x: float, y: float, w: float, h: float, rotated: bool) -> list[str] | None:
     out: list[str] = []
     fg, muted = theme.fg, theme.muted
     flag = repo["flagship"] > 0
@@ -397,7 +399,7 @@ def _named_tile(eng: SvgTypeEngine, theme: Theme, repo: dict, label: str, x: flo
             out.append(eng.text("sans_400", str(repo["merged"]), x + pad, y + pad + 2 * wsize + 21, 12, muted, tnum=True))
             return out
 
-    vsize = _fit(eng, "sans_600", label, (14, 13, 12), h - 2 * pad - 34) if w >= 30 else None
+    vsize = _fit(eng, "sans_600", label, (14, 13, 12), h - 2 * pad - 34) if rotated and w >= 30 else None
     if vsize is not None:
         # Tall, narrow tile: count on top, flagship dot below it, name reading upward.
         out.append(eng.text("sans_500", str(repo["merged"]), x + w / 2, y + pad + 12, 12, muted, anchor="middle", tnum=True))
