@@ -38,7 +38,8 @@ ROOT = SCRIPTS.parent
 sys.path.insert(0, str(SCRIPTS))
 
 import update_profile as up  # noqa: E402
-from profile_svgs import DARK, DESKTOP, LIGHT, MOBILE, breadth_alt, path_alt, render_breadth, render_path, render_results, results_alt  # noqa: E402
+from profile_path import path_alt, render_path  # noqa: E402
+from profile_svgs import DARK, DESKTOP, LIGHT, MOBILE, breadth_alt, render_breadth, render_results, results_alt  # noqa: E402
 
 MOBILE_QUERY = "(max-width: 640px)"
 PR_KEY_RE = re.compile(r"^([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)#([1-9][0-9]*)$")
