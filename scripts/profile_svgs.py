@@ -1,6 +1,6 @@
 """Profile SVGs: a career path, a project treemap and four measured results.
 
-Each chart renders at two widths: 840 for desktop and 420 for phones. The README picks
+Each chart renders at two widths: 840 for desktop and 360 for phones. The README picks
 one per viewport and color scheme with <picture> media queries. All text is outlined
 with Kurofoam Sans (see svg_type.py), and fills use opacity so tiles sit on any
 GitHub canvas color.
@@ -16,7 +16,7 @@ from svg_type import SvgTypeEngine
 
 FONT_PATH = pathlib.Path(__file__).resolve().parent.parent / "fonts" / "kurofoam-sans-latin.woff2"
 DESKTOP = 840
-MOBILE = 420
+MOBILE = 360  # close to a phone's README column, so type stays near its drawn size
 
 
 @dataclass(frozen=True)
@@ -165,7 +165,7 @@ def render_path(m: dict, theme: Theme, width: int) -> str:
     compact = width < DESKTOP
     body: list[str] = []
 
-    title_size = _fit(eng, "sans_600", p["title"], (26, 24, 22) if compact else (34, 30, 26), width)
+    title_size = _fit(eng, "sans_600", p["title"], (26, 24, 22, 20) if compact else (34, 30, 26), width)
     if title_size is None:
         raise ValueError(f"Path title does not fit: {p['title']!r}")
     y = title_size + 2
@@ -185,14 +185,14 @@ def render_path(m: dict, theme: Theme, width: int) -> str:
         cx, tx, row = 11.0, 34.0, 60.0
         top = y + 40
         body.append(rect(cx - 1, top, 2, row * last, 1, muted, theme.track_alpha * 1.4))
+        size = next((sz for sz in (16, 15, 14, 13) if all(eng.measure("sans_600", st["role"], sz) <= width - tx for st in steps)), None)
+        if size is None:
+            raise ValueError("A path role does not fit the phone layout")
         for i, step in enumerate(steps):
             cy = top + i * row
             now = i == last
             stop(cx, cy, now)
             body.append(eng.text("sans_600" if now else "sans_500", step["year"], tx, cy - 6, 13.5, theme.accent if now else muted, tnum=True))
-            size = _fit(eng, "sans_600", step["role"], (16, 15, 14), width - tx)
-            if size is None:
-                raise ValueError(f"Path role does not fit: {step['role']!r}")
             body.append(eng.text("sans_600", step["role"], tx, cy + 15, size, fg))
         height = top + row * last + 32
         defs = None
@@ -332,7 +332,7 @@ def render_breadth(m: dict, theme: Theme, width: int) -> str:
     # The projects inside the shared tile, most-starred first.
     if tail:
         text = "More projects: " + ", ".join(r["label"] for r in tail)
-        for line in eng.wrap_lines("sans_400", text, size, width, max_lines=3):
+        for line in eng.wrap_lines("sans_400", text, size, width, max_lines=4 if compact else 3):
             ly += row_h if line else 0
             body.append(eng.text("sans_400", line, 0, ly, size, muted))
 
@@ -434,21 +434,41 @@ def render_results(m: dict, theme: Theme, width: int) -> str:
 
     cols = 1 if compact else 2
     gap = 12.0 if compact else 16.0
-    top = 50 + (len(lines) - 1) * 19 + 26
-    tw, th = (width - gap * (cols - 1)) / cols, 200.0
-    for idx, res in enumerate(m["results"]):
-        x = (idx % cols) * (tw + gap)
-        y = top + (idx // cols) * (th + gap)
-        body.extend(_result_tile(eng, theme, res, x, y, tw, th))
+    tw = (width - gap * (cols - 1)) / cols
+    y = 50 + (len(lines) - 1) * 19 + 26
+    for start in range(0, len(m["results"]), cols):
+        row = [(res, _result_copy(eng, res, tw - 2 * RESULT_PAD)) for res in m["results"][start : start + cols]]
+        th = 200.0 + max(copy[2] for _res, copy in row)
+        for col, (res, copy) in enumerate(row):
+            body.extend(_result_tile(eng, theme, res, copy, col * (tw + gap), y, tw, th))
+        y += th + gap
+    return svg_doc(width, y - gap + 2, results_alt(m), body, eng)
 
-    rows = (len(m["results"]) + cols - 1) // cols
-    return svg_doc(width, top + rows * th + (rows - 1) * gap + 2, results_alt(m), body, eng)
+
+RESULT_PAD = 22.0
 
 
-def _result_tile(eng: SvgTypeEngine, theme: Theme, res: dict, x: float, y: float, tw: float, th: float) -> list[str]:
+def _result_copy(eng: SvgTypeEngine, res: dict, inner: float) -> tuple[tuple[float, list[str]], tuple[float, list[str]], float]:
+    """A tile's description and note as (size, lines), plus the height their extra lines add."""
+    out = []
+    for key, sizes, wrap_size in (("text", (15, 14, 13), 14), ("note", (12.5, 12), 12.5)):
+        size = _fit(eng, "sans_400", res[key], sizes, inner)
+        lines = [res[key]]
+        if size is None:
+            size = wrap_size
+            lines = eng.wrap_lines("sans_400", res[key], size, inner, max_lines=2)
+            if " ".join(lines) != " ".join(res[key].split()):
+                raise ValueError(f"Result {key} does not fit its tile: {res[key]!r}")
+        out.append((size, lines))
+    extra = (len(out[0][1]) - 1) * 19.0 + (len(out[1][1]) - 1) * 17.0
+    return out[0], out[1], extra
+
+
+def _result_tile(eng: SvgTypeEngine, theme: Theme, res: dict, copy: tuple, x: float, y: float, tw: float, th: float) -> list[str]:
     fg, muted = theme.fg, theme.muted
-    pad = 22.0
+    pad = RESULT_PAD
     inner = tw - 2 * pad
+    (size, text_lines), (note_size, note_lines), extra = copy
     out = [rect(x + 0.5, y + 0.5, tw - 1, th - 1, 16, theme.panel, theme.panel_alpha, theme.panel, theme.panel_stroke_alpha)]
     out.append(dot(x + pad + 4, y + 29.5, 4, theme.groups[res["group"]]))
     out.append(eng.text("sans_500", f"{res['label']} \u00b7 #{res['number']}", x + pad + 15, y + 34, 13, muted))
@@ -457,14 +477,11 @@ def _result_tile(eng: SvgTypeEngine, theme: Theme, res: dict, x: float, y: float
     vw = eng.measure("sans_600", res["value"], 52, tracking_em=-0.03)
     out.append(eng.text("sans_500", res["unit"], x + pad + vw + 10, y + 89, 17, muted))
 
-    size = _fit(eng, "sans_400", res["text"], (15, 14, 13), inner)
-    if size is None:
-        raise ValueError(f"Result text does not fit its tile: {res['text']!r}")
-    out.append(eng.text("sans_400", res["text"], x + pad, y + 117, size, fg))
-    note_size = _fit(eng, "sans_400", res["note"], (12.5, 12), inner)
-    if note_size is None:
-        raise ValueError(f"Result note does not fit its tile: {res['note']!r}")
-    out.append(eng.text("sans_400", res["note"], x + pad, y + 137, note_size, muted))
+    for i, line in enumerate(text_lines):
+        out.append(eng.text("sans_400", line, x + pad, y + 117 + i * 19, size, fg))
+    note_y = y + 137 + (len(text_lines) - 1) * 19
+    for i, line in enumerate(note_lines):
+        out.append(eng.text("sans_400", line, x + pad, note_y + i * 17, note_size, muted))
 
     label_w, val_w = 52.0, 72.0
     bx = x + pad + label_w
@@ -475,7 +492,7 @@ def _result_tile(eng: SvgTypeEngine, theme: Theme, res: dict, x: float, y: float
         ("After", res["after"], theme.accent, None, "sans_600", fg),
     )
     for row, (lab, (val, vlab), color, alpha, face, ink) in enumerate(rows):
-        base = y + 166 + row * 20
+        base = y + 166 + extra + row * 20
         out.append(eng.text("sans_400", lab, x + pad, base, 12, muted))
         out.append(rect(bx, base - 7, bw, 6, 3, muted, theme.track_alpha * 0.45))
         if val > 0:
